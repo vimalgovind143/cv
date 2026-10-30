@@ -152,6 +152,13 @@ html[data-site-theme='eighties'] .site-navigation {
     0 4px 0 hsl(var(--border) / 0.55);
 }
 
+html[data-site-theme='eighties'] .site-footer {
+  border-top-width: 2px;
+  box-shadow:
+    0 -3px 0 hsl(var(--background)),
+    0 -4px 0 hsl(var(--border) / 0.55);
+}
+
 html[data-site-theme='eighties'] .site-wordmark,
 html[data-site-theme='eighties'] h1,
 html[data-site-theme='eighties'] h2,
@@ -170,10 +177,16 @@ html.dark[data-site-theme='eighties'] h2 {
   text-shadow: 0 0 14px hsl(var(--primary) / 0.2);
 }
 
+.eighties-statusline,
+html[data-site-theme='modern'] .eighties-statusline,
+html:not([data-site-theme='eighties']) .eighties-statusline {
+  display: none !important;
+}
+
 html[data-site-theme='eighties'] .eighties-statusline {
   background: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
-  display: flex;
+  display: flex !important;
   font-family: var(--font-mono), monospace;
   font-size: 0.68rem;
   font-weight: 700;

@@ -6,6 +6,8 @@ import { Navigation } from '@/components/Navigation';
 import BackgroundAnimation from '@/components/BackgroundAnimation';
 import PointerTechTrail from '@/components/PointerTechTrail';
 import CvChatAssistant from '@/components/CvChatAssistant';
+import { Footer } from '@/components/Footer';
+import { CommandMenu } from '@/components/command-menu';
 
 import './globals.css';
 import type React from 'react';
@@ -119,7 +121,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en" data-site-theme={siteTheme} suppressHydrationWarning>
-      <head />
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage.getItem('cv-site-style');if(s==='modern'||s==='eighties'){document.documentElement.dataset.siteTheme=s;}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} font-body bg-background text-foreground`}
       >
@@ -130,18 +138,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           disableTransitionOnChange
           storageKey="cv-theme-mode"
         >
-          <div className="site-shell bg-background text-foreground min-h-screen">
+          <div className="site-shell bg-background text-foreground flex min-h-screen flex-col">
             <BackgroundAnimation />
             <PointerTechTrail />
             <Navigation />
-            {siteTheme === 'eighties' && (
-              <div className="eighties-statusline print:hidden" aria-hidden="true">
-                <span>HELLOVG SYSTEMS // CV TERMINAL</span>
-                <span>BUILD 86.09 // ONLINE</span>
-              </div>
-            )}
-            <main className="site-main relative z-10 pb-20 sm:pb-0">{children}</main>
+            <div className="eighties-statusline print:hidden" aria-hidden="true">
+              <span>HELLOVG SYSTEMS // CV TERMINAL</span>
+              <span>BUILD 86.09 // ONLINE</span>
+            </div>
+            <main className="site-main relative z-10 flex-1 pb-8 sm:pb-0">{children}</main>
+            <Footer />
             <CvChatAssistant />
+            <CommandMenu />
             <Analytics />
           </div>
         </ThemeProvider>

@@ -4,6 +4,7 @@ import { TerminalWindow } from '@/components/TerminalWindow';
 import { BriefcaseBusiness, GraduationCap, Link as LinkIcon, Mail, MapPin } from 'lucide-react';
 import { ResumeExportButton } from '@/components/ResumeExportButton';
 import { Reveal } from '@/components/motion';
+import { Badge } from '@/components/ui/badge';
 
 export const metadata: Metadata = {
   title: 'Resume',
@@ -104,7 +105,7 @@ export default function AboutPage() {
           className="border-border/80 bg-card/70 text-muted-foreground hover:border-neon-green/50 hover:text-foreground flex items-center gap-3 rounded-lg border p-4 text-sm transition-colors"
         >
           <LinkIcon className="text-neon-green h-4 w-4" />
-          hellovg.win
+          cv.hellovg.win
         </a>
       </Reveal>
 
@@ -174,9 +175,16 @@ export default function AboutPage() {
               <article className="border-border/80 bg-card/70 print-break-avoid relative rounded-lg border p-6 transition-all duration-300 hover:shadow-lg hover:shadow-black/5 motion-safe:hover:-translate-y-0.5">
                 <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h3 className="font-heading text-foreground text-lg font-semibold">
-                      {job.title}
-                    </h3>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-heading text-foreground text-lg font-semibold">
+                        {job.title}
+                      </h3>
+                      {job.badges?.map((badge) => (
+                        <Badge key={badge} variant="secondary" className="font-mono text-xs">
+                          {badge}
+                        </Badge>
+                      ))}
+                    </div>
                     {job.link ? (
                       <a
                         href={job.link}

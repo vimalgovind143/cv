@@ -40,5 +40,12 @@ next-env.d.ts
 
 # ide
 .idea
+.cursor/
+.vscode/mcp.json
+
+# agent skills & mcp
+.agents/
+skills-lock.json
+.claude/
 
 /out

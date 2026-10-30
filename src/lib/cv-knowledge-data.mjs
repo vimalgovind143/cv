@@ -10,7 +10,7 @@
 // fabricated numbers, so when in doubt copy text verbatim from the
 // resume data file rather than paraphrasing.
 
-export const CV_KNOWLEDGE_VERSION = '2026-06-14.1';
+export const CV_KNOWLEDGE_VERSION = '2026-10-30.3';
 
 export const CV_OUT_OF_SCOPE_MESSAGE =
   "I can only answer from Vimal's CV, projects, skills, blog topics, and contact details. Ask me about his ERP work, .NET background, AI experience, Semantic Kernel, or email him at hey@hellovg.win.";
@@ -340,5 +340,49 @@ export const CV_KNOWLEDGE = [
     tags: ['blog', 'supporting', 'react', 'typescript', 'node.js', 'docker', 'azure', 'vibe coding'],
     priority: 2,
     audience: ['technical'],
+  },
+  {
+    title: 'October 2026 Enterprise Modernization & AI Blog Series',
+    section: 'blog',
+    content:
+      'Seven October 2026 technical blog posts on modern enterprise .NET, database architecture, and applied AI systems: 1. "The Microsoft Agent Framework: What the Semantic Kernel and AutoGen Convergence Means for .NET Teams" (microsoft-agent-framework-dotnet-convergence, October 2026) — unifying Semantic Kernel and AutoGen on Microsoft.Extensions.AI, multi-agent orchestration, durable checkpoints, and human approval gates. 2. "MCP Tools in Enterprise .NET: Enforcing Boundaries, Tenant Isolation, and Human Confirmation" (mcp-tools-dotnet-erp-boundaries, October 2026) — Model Context Protocol with C# SDK, read vs write boundaries, ClaimsPrincipal tenant propagation, two-phase proposal tokens, and audit telemetry. 3. "Computer-Use & Browser Agents in Enterprise ERP: Where UI Automation Belongs and Where It Breaks" (computer-use-browser-agents-enterprise-erp, October 2026) — Anthropic computer-use, DOM browser agents vs pixel-level loops, RPA replacement, ephemeral sandboxing, and enterprise automation hierarchy. 4. "SQL Server 2025 Native Vector and JSON: Pragmatic ERP Search Without a Dedicated Vector DB" (sql-server-vector-json-erp-search, October 2026) — Compatibility Level 170, native binary JSON data type, VECTOR(1536) storage, DiskANN vector indexes, and hybrid relational + semantic search without a second database. 5. "Small Reasoning Models and Edge Inference: Slashing Enterprise Token Budgets and Latency" (small-reasoning-models-edge-inference-cost, October 2026) — Cloudflare Workers AI edge inference, Phi-4 / Llama 3.2 / Gemini Flash, tiered routing, sub-100ms latency, and edge grounding verification. 6. ".NET 10 LTS and EF Core 10 in Enterprise ERP: Steady-State Gains, Outer Joins, and Migration Discipline" (dotnet-10-lts-erp-modernization-notes, October 2026) — EF Core 10 native LINQ LeftJoin, native JSON column mapping, Server GC steady-state throughput under multi-tenant load, and Query Store upgrade criteria. 7. "Beyond Autocomplete: Designing Multi-Agent Coding and Verification Workflows in Enterprise Teams" (agentic-coding-workflows-enterprise-teams, October 2026) — AGENTS.md repository contracts, specialized subagent delegation, and deterministic test gates protecting enterprise codebases.',
+    url: '/blog',
+    tags: [
+      'blog',
+      'microsoft agent framework',
+      'autogen',
+      'semantic kernel',
+      'mcp',
+      'model context protocol',
+      'microsoft.extensions.ai',
+      'computer use',
+      'browser agents',
+      'rpa',
+      'sql server 2025',
+      'vector search',
+      'native json',
+      'diskann',
+      'hybrid search',
+      'edge ai',
+      'cloudflare workers ai',
+      'slm',
+      'phi-4',
+      '.net 10',
+      '.net 10 lts',
+      'ef core 10',
+      'left join',
+      'agentic coding',
+      'agents.md',
+      'subagents',
+      'test gates',
+      'enterprise erp',
+      '2026',
+    ],
+    priority: 4,
+    audience: ['technical'],
+    facts: [
+      'Seven October 2026 enterprise modernization and AI blog posts',
+      'Topics: Microsoft Agent Framework convergence, MCP tool boundaries, Computer-Use & browser agents vs APIs, SQL Server 2025 native vector & JSON, Small Reasoning Models at the edge with Workers AI, .NET 10 LTS / EF Core 10 ERP notes, and agentic coding workflows with AGENTS.md and deterministic test gates',
+    ],
   },
 ];

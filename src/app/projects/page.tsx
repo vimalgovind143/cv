@@ -101,7 +101,7 @@ export default function ProjectsPage() {
                 </div>
               </dl>
 
-              <p className="text-muted-foreground mb-5 line-clamp-4 flex-1 text-sm leading-7">
+              <p className="text-muted-foreground mb-5 flex-1 text-sm leading-7">
                 {project.description}
               </p>
 

@@ -26,9 +26,16 @@ export default function CvChatAssistant() {
   const [isLoading, setIsLoading] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const returnFocusRef = useRef<HTMLButtonElement | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: 1, role: 'assistant', text: INITIAL_MESSAGE },
   ]);
+
+  useEffect(() => {
+    if (isOpen) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages, isLoading, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -49,6 +56,13 @@ export default function CvChatAssistant() {
   const closeAssistant = () => {
     setIsOpen(false);
     requestAnimationFrame(() => returnFocusRef.current?.focus());
+  };
+
+  const handleTextareaKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      sendMessage(input);
+    }
   };
 
   const sendMessage = async (message: string) => {
@@ -149,6 +163,7 @@ export default function CvChatAssistant() {
                 </div>
               </div>
             ) : null}
+            <div ref={messagesEndRef} />
           </div>
 
           <div className="border-border border-t p-3">
@@ -180,6 +195,7 @@ export default function CvChatAssistant() {
                 id="cv-chat-message"
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
+                onKeyDown={handleTextareaKeyDown}
                 rows={1}
                 maxLength={400}
                 placeholder="Ask about experience..."
