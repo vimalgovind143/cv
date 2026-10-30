@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, BriefcaseBusiness, Mail, MapPin, Newspaper } from 'lucide-react';
 import { RESUME_DATA } from '@/data/resume-data';
 import { TerminalWindow } from '@/components/TerminalWindow';
 import { Reveal } from '@/components/motion';
-import { getRecentPosts } from '@/lib/blog';
+import { getAllPosts } from '@/lib/blog';
 import { generatePersonStructuredData } from '@/lib/structured-data';
 import { CopyEmailButton } from '@/components/CopyEmailButton';
 
 export const metadata: Metadata = {
-  title: `${RESUME_DATA.name} - .NET Backend & SQL Engineer`,
+  title: `${RESUME_DATA.name} - Enterprise .NET & ERP Engineer`,
   description: RESUME_DATA.about,
   keywords: [
     '.NET Core',
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     RESUME_DATA.name,
   ],
   alternates: {
-    canonical: 'https://hellovg.win',
+    canonical: 'https://cv.hellovg.win',
   },
 };
 
@@ -38,16 +39,16 @@ const techStack = [
   'Azure OpenAI',
 ];
 
-const stats = [
-  { value: '16+', label: 'years engineering enterprise systems' },
-  { value: '30+', label: 'projects shipped across ERP domains' },
-  { value: '9+', label: 'technical articles and notes' },
-];
-
 const featuredProjects = RESUME_DATA.projects.slice(0, 3);
 
 export default function HomePage() {
-  const recentPosts = getRecentPosts(3);
+  const posts = getAllPosts();
+  const recentPosts = posts.slice(0, 3);
+  const stats = [
+    { value: '16+', label: 'years engineering enterprise systems' },
+    { value: '30+', label: 'projects shipped across ERP domains' },
+    { value: `${posts.length}`, label: 'technical articles and notes' },
+  ];
 
   const jsonLd = generatePersonStructuredData();
 
@@ -63,7 +64,7 @@ export default function HomePage() {
           <Reveal
             as="div"
             immediate
-            className="border-neon-green/30 bg-neon-green/10 text-neon-green mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs"
+            className="system-status border-neon-green/30 bg-neon-green/10 text-neon-green mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs"
           >
             <span className="bg-neon-green h-1.5 w-1.5 rounded-full" />
             Available for enterprise backend and modernization work
@@ -74,7 +75,7 @@ export default function HomePage() {
             delay={0.06}
             className="font-heading text-foreground max-w-3xl text-4xl font-semibold tracking-normal md:text-6xl"
           >
-            Senior full stack engineer building reliable ERP and business systems.
+            Enterprise software engineer modernizing ERP and business systems.
           </Reveal>
           <Reveal
             as="p"
@@ -99,7 +100,12 @@ export default function HomePage() {
             <span>{techStack.join(' / ')}</span>
           </Reveal>
 
-          <Reveal as="div" immediate delay={0.24} className="mt-8 flex flex-wrap items-center gap-3">
+          <Reveal
+            as="div"
+            immediate
+            delay={0.24}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
             <a
               href={`mailto:${RESUME_DATA.contact.email}`}
               className="bg-neon-green hover:bg-neon-green/85 inline-flex h-11 items-center gap-2 rounded-lg px-5 font-mono text-sm font-semibold text-[#0b1118] transition-colors"
@@ -119,7 +125,10 @@ export default function HomePage() {
 
           <Reveal as="div" immediate delay={0.3} className="mt-8 grid gap-3 sm:grid-cols-3">
             {stats.map((stat) => (
-              <div key={stat.label} className="border-border/80 bg-card/70 rounded-lg border p-4">
+              <div
+                key={stat.label}
+                className="stat-register border-border/80 bg-card/70 rounded-lg border p-4"
+              >
                 <div className="font-heading text-foreground text-2xl font-semibold">
                   {stat.value}
                 </div>
@@ -130,11 +139,14 @@ export default function HomePage() {
         </div>
 
         <Reveal as="aside" immediate delay={0.2} className="space-y-5">
-          <div className="border-border/80 bg-card/80 relative overflow-hidden rounded-lg border p-4 shadow-[0_18px_60px_rgba(0,0,0,0.22)]">
+          <div className="profile-console border-border/80 bg-card/80 relative overflow-hidden rounded-lg border p-4 shadow-[0_18px_60px_rgba(0,0,0,0.22)]">
             <div className="border-border/70 relative overflow-hidden rounded-md border">
-              <img
+              <Image
                 src={RESUME_DATA.avatarUrl}
                 alt={RESUME_DATA.name}
+                width={640}
+                height={640}
+                priority
                 className="h-72 w-full object-cover grayscale"
               />
             </div>
@@ -152,7 +164,7 @@ export default function HomePage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.name}
-                    className="border-border text-muted-foreground hover:border-neon-green/60 hover:text-neon-green flex h-9 w-9 items-center justify-center rounded-md border transition-all"
+                    className="border-border text-muted-foreground hover:border-neon-green/60 hover:text-neon-green flex h-11 w-11 items-center justify-center rounded-md border transition-all"
                   >
                     <IconComponent className="h-4 w-4" />
                   </a>
@@ -209,12 +221,18 @@ export default function HomePage() {
             return (
               <Reveal key={project.title} delay={index * 0.07} className="h-full">
                 <article className={cardClass}>
+                  <div className="text-neon-blue mb-3 font-mono text-xs">
+                    {project.domain} · Private enterprise system
+                  </div>
                   <div className="mb-3 flex items-start justify-between gap-2">
                     <h3 className="font-heading text-foreground group-hover:text-neon-green text-base font-semibold transition-colors">
                       {project.title}
                     </h3>
                   </div>
-                  <p className="text-muted-foreground mb-5 line-clamp-4 flex-1 text-sm leading-6">
+                  <p className="text-foreground mb-2 text-sm leading-6 font-medium">
+                    {project.impact}
+                  </p>
+                  <p className="text-muted-foreground mb-5 line-clamp-3 flex-1 text-sm leading-6">
                     {project.description}
                   </p>
                   <div className="flex flex-wrap gap-1">
@@ -253,7 +271,7 @@ export default function HomePage() {
               <Reveal key={post.slug} delay={index * 0.07}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group border-border/80 bg-card/70 hover:border-neon-blue/50 motion-safe:hover:-translate-y-0.5 grid gap-2 rounded-lg border p-4 transition-all duration-300 md:grid-cols-[120px_1fr_auto] md:items-center"
+                  className="group border-border/80 bg-card/70 hover:border-neon-blue/50 grid gap-2 rounded-lg border p-4 transition-all duration-300 motion-safe:hover:-translate-y-0.5 md:grid-cols-[120px_1fr_auto] md:items-center"
                 >
                   <span className="text-muted-foreground font-mono text-xs">{post.date}</span>
                   <span className="font-heading text-foreground group-hover:text-neon-blue text-base font-medium transition-colors">

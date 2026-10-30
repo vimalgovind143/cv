@@ -3,7 +3,7 @@ import { RESUME_DATA } from '@/data/resume-data';
 
 export const dynamic = 'force-static';
 
-const BASE_URL = 'https://hellovg.win';
+const BASE_URL = 'https://cv.hellovg.win';
 
 function escapeXml(unsafe: string): string {
   return unsafe

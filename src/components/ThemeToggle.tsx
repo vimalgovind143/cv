@@ -22,7 +22,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(nextTheme)}
-      className="border-border text-muted-foreground hover:border-neon-green/60 hover:text-neon-green relative inline-flex h-8 w-8 items-center justify-center rounded-md border transition-all"
+      className="border-border text-muted-foreground hover:border-neon-green/60 hover:text-neon-green relative inline-flex h-11 w-11 items-center justify-center rounded-md border transition-all"
       aria-label={label}
       title={label}
     >

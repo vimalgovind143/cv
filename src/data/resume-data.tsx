@@ -3,19 +3,18 @@ import { GitHubIcon, LinkedInIcon, XIcon, IGIcon } from '@/components/icons';
 import type { ResumeData } from '@/types/resume';
 
 export const RESUME_DATA: ResumeData = {
-  name: 'Mr Vimal Govind Markkasseri',
+  name: 'Vimal Govind Markkasseri',
   initials: 'VG',
   location: 'Manama, Bahrain GMT+3',
   locationLink: 'https://www.google.com/maps/place/bahrain',
   about:
-    'Senior Full Stack Engineer focused on building reliable enterprise systems, modernizing legacy platforms, and adding practical AI capabilities with tools such as Semantic Kernel and Azure OpenAI.',
+    'Enterprise software engineer specializing in reliable ERP systems, .NET modernization, SQL Server, and practical AI-assisted workflows.',
   summary:
-    'Full Stack Engineer with 16+ years of experience delivering enterprise ERP solutions end-to-end. My work spans .NET/Core, SQL, modern web technologies, cloud infrastructure, and applied AI, with a focus on clarity, reliability, and long-term maintainability. I enjoy partnering with cross-functional teams to modernize legacy systems, improve performance, and simplify complex business workflows. Lately, I’ve been especially interested in practical AI agents and workflow automation with Semantic Kernel, Azure OpenAI, native plugins, and retrieval patterns that enhance real products without overcomplicating the solution.',
+    'Enterprise software engineer with 16+ years of experience across ERP delivery, modernization, and production operations. I design maintainable .NET and SQL Server systems, improve reliability and release workflows, and apply AI only where it makes business processes measurably clearer or faster.',
   avatarUrl: 'https://avatars.githubusercontent.com/u/72629651?v=4',
-  personalWebsiteUrl: 'https://hellovg.win',
+  personalWebsiteUrl: 'https://cv.hellovg.win',
   contact: {
     email: 'hey@hellovg.win',
-    tel: '+973364AB541',
     social: [
       {
         name: 'GitHub',
@@ -62,11 +61,13 @@ export const RESUME_DATA: ResumeData = {
       start: '2016',
       end: 'Current',
       description:
-        'Lead the software support and operations division, overseeing critical enterprise applications and infrastructure. Key responsibilities include:' +
-        ' Architected and executed migration of legacy systems to modern cloud infrastructure with zero downtime, implementing automated deployment pipelines that reduced release cycles by 75%.' +
-        ' Established proactive monitoring and incident management protocols, reducing critical system downtime by 90%.' +
-        ' Expert in enterprise solutions including formula-based payroll, general ledger accounting, sales order management, microfinance platforms, and multi-warehouse inventory systems.' +
-        ' Mentored technical teams and established best practices for system reliability and performance optimization.',
+        'Lead engineering support and operations for business-critical ERP applications and infrastructure, combining modernization delivery with production ownership.',
+      achievements: [
+        'Architected and executed legacy-system migrations to modern cloud infrastructure with zero downtime.',
+        'Introduced automated deployment pipelines that reduced release cycles by 75%.',
+        'Established proactive monitoring and incident practices that reduced critical system downtime by 90%.',
+        'Mentor technical teams and define reliability, performance, and supportability standards across ERP products.',
+      ],
     },
     {
       company: 'Al Amthal Group BSC Closed, Manama, Bahrain',
@@ -76,11 +77,13 @@ export const RESUME_DATA: ResumeData = {
       start: '2012',
       end: '2016',
       description:
-        'Spearheaded ERP product development initiatives, focusing on architectural design and feature implementation. Notable contributions include:' +
-        ' Designed and implemented core payroll engine handling complex tax calculations, statutory deductions, and multi-jurisdiction compliance across Middle Eastern markets.' +
-        ' Architected integrated accounting module supporting multi-company consolidation, with real-time general ledger processing and regulatory reporting.' +
-        ' Led development of inventory management solutions with warehouse optimization, real-time tracking, and automated reordering capabilities.' +
-        ' Established Clean Architecture patterns and code quality standards adopted across the development team.',
+        'Led architecture and feature delivery for ERP products spanning payroll, accounting, and inventory operations.',
+      achievements: [
+        'Designed a payroll engine for complex calculations, statutory deductions, and multi-jurisdiction requirements.',
+        'Architected a multi-company accounting module with real-time general ledger processing and regulatory reporting.',
+        'Led inventory features for warehouse optimization, real-time tracking, and automated reordering.',
+        'Established architecture and code-quality practices adopted across the development team.',
+      ],
     },
     {
       company: 'Al Amthal Group BSC Closed, Manama, Bahrain',
@@ -91,6 +94,10 @@ export const RESUME_DATA: ResumeData = {
       end: '2012',
       description:
         'Core development team member contributing to the design and implementation of ERP modules. Gained deep expertise in enterprise software architecture, database optimization, and business logic implementation across payroll, accounting, and inventory domains.',
+      achievements: [
+        'Built and maintained business-critical modules across payroll, accounting, and inventory.',
+        'Improved SQL Server data access and translated complex operating rules into maintainable application logic.',
+      ],
     },
   ],
   skills: [
@@ -123,21 +130,20 @@ export const RESUME_DATA: ResumeData = {
     'Inventory Management',
     'Business Process Analysis',
     'Performance Optimization',
-    'Emerging Technologies',
     'Semantic Kernel',
     'Azure OpenAI',
     'Microsoft.Extensions.AI',
     'AI Agents',
     'Function Calling',
     'RAG',
-    'Prompt Engineering',
-    'Artificial Intelligence (AI)',
-    'Machine Learning Fundamentals',
-    'Data Analysis',
   ],
   projects: [
     {
       title: 'Semantic Kernel ERP Workflow Assistant',
+      domain: 'Applied AI',
+      role: 'Solution architecture and workflow design',
+      impact: 'Human-reviewed automation for support and approval workflows',
+      confidential: true,
       techStack: ['Semantic Kernel', 'Azure OpenAI', '.NET Core', 'Function Calling', 'SQL Server'],
       description:
         'Designed a practical AI assistant concept for ERP workflows using Semantic Kernel native plugins, Azure OpenAI chat completion, and function calling. The assistant pattern focuses on support-friendly automation such as retrieving customer balances, explaining payroll exceptions, drafting approval summaries, and routing operational requests with human review before sensitive actions.',
@@ -145,6 +151,10 @@ export const RESUME_DATA: ResumeData = {
     },
     {
       title: 'Enterprise Payroll System',
+      domain: 'Payroll',
+      role: 'Backend engineering and domain design',
+      impact: '50% faster payroll processing with statutory controls',
+      confidential: true,
       techStack: ['ASP.NET Core', 'SQL Server', 'Entity Framework', 'REST APIs'],
       description:
         'Developed and maintained a comprehensive payroll management system handling multi-company operations with complex tax calculations and statutory compliance. Implemented formula-based salary computation engine supporting various compensation structures, allowances, deductions, and regulatory requirements across Middle Eastern markets. Automated payroll cycles reduced processing time by 50% while maintaining 100% compliance with local labor laws and tax regulations.',
@@ -152,6 +162,10 @@ export const RESUME_DATA: ResumeData = {
     },
     {
       title: 'Integrated Accounting System',
+      domain: 'Finance',
+      role: 'Architecture and backend engineering',
+      impact: 'Real-time multi-company accounting with auditable processing',
+      confidential: true,
       techStack: ['ASP.NET Core', 'SQL Server', 'Entity Framework', 'Angular', 'REST APIs'],
       description:
         'Architected multi-company general ledger system with real-time transaction processing, inter-company reconciliation, and comprehensive financial reporting. Implemented sophisticated features including period-end closing automation, budget variance analysis, and compliance reporting for regulatory agencies. The system supports concurrent user operations with transaction integrity and audit trail capabilities.',
@@ -159,6 +173,10 @@ export const RESUME_DATA: ResumeData = {
     },
     {
       title: 'Inventory Management Platform',
+      domain: 'Operations',
+      role: 'Backend engineering and data design',
+      impact: 'Real-time stock visibility across multiple warehouses',
+      confidential: true,
       techStack: ['ASP.NET Core', 'SQL Server', 'REST APIs'],
       description:
         'Built a scalable inventory management system featuring real-time stock tracking across multiple warehouses, automated reordering with safety stock calculations, and comprehensive inventory reporting. Implemented demand forecasting algorithms to optimize stock levels and reduce carrying costs. Real-time synchronization ensures accurate inventory visibility across all business units.',
@@ -166,6 +184,10 @@ export const RESUME_DATA: ResumeData = {
     },
     {
       title: 'Microfinance Management System',
+      domain: 'Lending',
+      role: 'Full-stack engineering',
+      impact: 'Controlled loan workflows with reconciliation and audit trails',
+      confidential: true,
       techStack: ['ASP.NET', 'SQL Server', 'Entity Framework', 'REST APIs', 'Angular'],
       description:
         'Developed a comprehensive microfinance platform with advanced loan management, customizable repayment schedules, and borrower portfolio tracking. Implemented sophisticated features including credit assessment algorithms, collateral management, loan disbursement workflows, and regulatory compliance reporting. The system handles complex lending scenarios with automated payment reconciliation and comprehensive audit trails.',
@@ -173,6 +195,10 @@ export const RESUME_DATA: ResumeData = {
     },
     {
       title: 'Enterprise Trading & Sales Management Platform',
+      domain: 'Sales',
+      role: 'Solution architecture and full-stack delivery',
+      impact: 'Automated pricing, billing, and settlement for complex trades',
+      confidential: true,
       techStack: ['ASP.NET Core', 'SQL Server', 'Angular', 'Redis', 'Web APIs'],
       description:
         'Architected a sophisticated trading and sales platform with dynamic contract management, formula-based pricing engines, and advanced billing capabilities. Implemented customizable contract templates with version control, real-time market data integration, multi-currency support, and automated billing cycles. The system provides comprehensive financial reporting and settlement management for complex trade transactions.',
@@ -180,6 +206,10 @@ export const RESUME_DATA: ResumeData = {
     },
     {
       title: 'System Modernization: Legacy to .NET Core',
+      domain: 'Modernization',
+      role: 'Technical leadership and architecture',
+      impact: '60% faster performance and 75% shorter deployment cycles',
+      confidential: true,
       techStack: [
         'ASP.NET Core',
         'Entity Framework Core',
@@ -194,6 +224,10 @@ export const RESUME_DATA: ResumeData = {
     },
     {
       title: 'Document Processing & Workflow Automation',
+      domain: 'Workflow',
+      role: 'Workflow architecture and full-stack engineering',
+      impact: 'Less manual routing with traceable approvals and validation',
+      confidential: true,
       techStack: ['ASP.NET Core', 'SQL Server', 'Angular', 'REST APIs', 'Business Rules Engine'],
       description:
         'Built an enterprise document processing system for automated routing, approval workflows, and business rule execution. Implemented intelligent form processing with validation rules, automated approval routing based on document criteria, and comprehensive audit logging. The system streamlined document-intensive processes and reduced manual processing overhead significantly.',
@@ -201,6 +235,10 @@ export const RESUME_DATA: ResumeData = {
     },
     {
       title: 'Real-Time Analytics & Reporting Dashboard',
+      domain: 'Analytics',
+      role: 'Backend and reporting engineering',
+      impact: 'Operational and executive KPIs available in real time',
+      confidential: true,
       techStack: ['ASP.NET Core', 'SQL Server', 'Data Analytics'],
       description:
         'Developed a comprehensive business intelligence platform providing real-time dashboards, executive reporting, and operational analytics. Implemented efficient data aggregation pipelines, interactive visualizations, and ad-hoc reporting capabilities. The system enables data-driven decision-making with performance metrics, trend analysis, and business KPI tracking.',

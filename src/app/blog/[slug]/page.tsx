@@ -8,7 +8,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-const BASE_URL = 'https://hellovg.win';
+const BASE_URL = 'https://cv.hellovg.win';
 
 interface BlogPostProps {
   params: Promise<{
@@ -25,14 +25,14 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   return {
-    title: `${post.title} - Mr Vimal Govind Markkasseri`,
+    title: post.title,
     description: post.excerpt,
     keywords: [
       ...post.tags,
       'software engineering',
       '.NET',
       'full stack',
-      'Mr Vimal Govind Markkasseri',
+      'Vimal Govind Markkasseri',
     ],
     alternates: {
       canonical: `${BASE_URL}/blog/${slug}`,

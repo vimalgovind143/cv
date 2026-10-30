@@ -1,29 +1,11 @@
 'use client';
 
-import { Download, Printer } from 'lucide-react';
+import { Printer } from 'lucide-react';
 
-type ResumeExportButtonProps = {
-  placement?: 'inline' | 'floating';
-};
-
-export function ResumeExportButton({ placement = 'inline' }: ResumeExportButtonProps) {
+export function ResumeExportButton() {
   const handleExport = () => {
     window.print();
   };
-
-  if (placement === 'floating') {
-    return (
-      <button
-        type="button"
-        onClick={handleExport}
-        className="border-border bg-card/95 text-foreground hover:border-neon-green/60 hover:text-neon-green fixed bottom-4 left-4 z-30 flex h-12 w-12 items-center justify-center rounded-full border shadow-xl shadow-black/15 backdrop-blur transition-colors print:hidden sm:bottom-6 sm:left-6"
-        aria-label="Export resume to PDF"
-        title="Export resume to PDF"
-      >
-        <Download className="h-5 w-5" aria-hidden="true" />
-      </button>
-    );
-  }
 
   return (
     <button

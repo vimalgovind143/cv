@@ -17,10 +17,10 @@ export function generatePersonStructuredData() {
     contactPoint: {
       "@type": "ContactPoint",
       email: RESUME_DATA.contact.email,
-      telephone: RESUME_DATA.contact.tel,
+      ...(RESUME_DATA.contact.tel && { telephone: RESUME_DATA.contact.tel }),
       contactType: "personal",
     },
-    jobTitle: "Full Stack Engineer",
+    jobTitle: RESUME_DATA.work[0]?.title ?? "Enterprise Software Engineer",
     worksFor:
       RESUME_DATA.work.length > 0
         ? {
@@ -41,10 +41,6 @@ export function generatePersonStructuredData() {
         name: RESUME_DATA.location,
       },
       occupationalCategory: "Software Engineering",
-      estimatedSalary: {
-        "@type": "MonetaryAmountDistribution",
-        name: "Professional software engineer",
-      },
     })),
     knowsAbout: RESUME_DATA.skills,
   };

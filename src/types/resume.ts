@@ -1,4 +1,4 @@
-import type { ComponentType, SVGProps } from "react";
+import type { ComponentType, SVGProps } from 'react';
 
 export interface WorkExperience {
   company: string;
@@ -9,11 +9,16 @@ export interface WorkExperience {
   start: string;
   end: string;
   description: string;
+  achievements: string[];
   techStack?: string[];
 }
 
 export interface Project {
   title: string;
+  domain: string;
+  role: string;
+  impact: string;
+  confidential?: boolean;
   techStack: string[];
   description: string;
   image?: string;

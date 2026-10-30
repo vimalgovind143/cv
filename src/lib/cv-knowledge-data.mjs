@@ -31,7 +31,7 @@ export const CV_KNOWLEDGE = [
     title: 'Profile',
     section: 'profile',
     content:
-      'Mr Vimal Govind Markkasseri is a Senior Full Stack Engineer based in Manama, Bahrain (GMT+3). He has 16+ years of experience delivering enterprise ERP solutions end-to-end, spanning .NET Core, ASP.NET, SQL Server, modern web technologies (React, Angular, TypeScript), cloud infrastructure (Azure, Docker, Kubernetes), and applied AI with Semantic Kernel and Azure OpenAI. He focuses on clarity, reliability, and long-term maintainability, and enjoys partnering with cross-functional teams to modernize legacy systems and simplify complex business workflows.',
+      'Vimal Govind Markkasseri is an enterprise software engineer based in Manama, Bahrain (GMT+3). He has 16+ years of experience across ERP delivery, modernization, and production operations, spanning .NET Core, ASP.NET, SQL Server, modern web technologies (React, Angular, TypeScript), cloud infrastructure (Azure, Docker, Kubernetes), and applied AI with Semantic Kernel and Azure OpenAI. He focuses on clarity, reliability, and long-term maintainability.',
     url: '/',
     tags: ['profile', 'summary', 'senior', 'full stack', 'bahrain', 'manama', 'gmt+3', 'erp', '.net', 'sql server'],
     priority: 5,

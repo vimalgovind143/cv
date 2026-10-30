@@ -24,9 +24,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hellovg.win'),
+  metadataBase: new URL('https://cv.hellovg.win'),
   title: {
-    default: `${RESUME_DATA.name} - ${RESUME_DATA.about}`,
+    default: `${RESUME_DATA.name} | Enterprise .NET & ERP Engineer`,
     template: `%s | ${RESUME_DATA.name}`,
   },
   description: RESUME_DATA.about,
@@ -53,8 +53,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: RESUME_DATA.personalWebsiteUrl,
-    siteName: `${RESUME_DATA.name}'s CV`,
-    title: `${RESUME_DATA.name} - ${RESUME_DATA.about}`,
+    siteName: `${RESUME_DATA.name} - CV`,
+    title: `${RESUME_DATA.name} | Enterprise .NET & ERP Engineer`,
     description: RESUME_DATA.about,
   },
   robots: {
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${RESUME_DATA.name} - ${RESUME_DATA.about}`,
+    title: `${RESUME_DATA.name} | Enterprise .NET & ERP Engineer`,
     description: RESUME_DATA.about,
     creator: '@vimalgovind',
   },
@@ -115,8 +115,10 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const siteTheme = process.env.NEXT_PUBLIC_SITE_THEME === 'modern' ? 'modern' : 'eighties';
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-site-theme={siteTheme} suppressHydrationWarning>
       <head />
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} font-body bg-background text-foreground`}
@@ -128,11 +130,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           disableTransitionOnChange
           storageKey="cv-theme-mode"
         >
-          <div className="bg-background text-foreground min-h-screen">
+          <div className="site-shell bg-background text-foreground min-h-screen">
             <BackgroundAnimation />
             <PointerTechTrail />
             <Navigation />
-            <main className="relative z-10">{children}</main>
+            {siteTheme === 'eighties' && (
+              <div className="eighties-statusline print:hidden" aria-hidden="true">
+                <span>HELLOVG SYSTEMS // CV TERMINAL</span>
+                <span>BUILD 86.09 // ONLINE</span>
+              </div>
+            )}
+            <main className="site-main relative z-10 pb-20 sm:pb-0">{children}</main>
             <CvChatAssistant />
             <Analytics />
           </div>

@@ -9,6 +9,11 @@ const nextConfig = {
         hostname: 'cdn2.mallats.com',
         pathname: '**',
       },
+      {
+        protocol: 'https',
+        hostname: 'avatars.githubusercontent.com',
+        pathname: '/u/**',
+      },
     ],
   },
   // Modern optimizations

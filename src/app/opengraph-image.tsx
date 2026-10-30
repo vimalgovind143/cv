@@ -1,82 +1,98 @@
-import { ImageResponse } from "next/og";
-import { RESUME_DATA } from "../data/resume-data";
+import { ImageResponse } from 'next/og';
+import { RESUME_DATA } from '../data/resume-data';
 
-export const runtime = "edge";
-export const dynamic = "force-static";
+export const dynamic = 'force-static';
 
-export const alt = "Minimalist Resume";
+export const alt = `${RESUME_DATA.name} - Enterprise .NET and ERP Engineer`;
 export const size = {
   width: 1200,
   height: 630,
 };
 
-export const contentType = "image/png";
+export const contentType = 'image/png';
 
 export default async function Image() {
   return new ImageResponse(
     <div
       style={{
-        background: "white",
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontFamily: '"Inter"',
+        background: '#0d1117',
+        color: '#e8edf3',
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontFamily: 'sans-serif',
+        padding: '72px',
       }}
     >
       <div
         style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          textAlign: "center",
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-start',
+          justifyContent: 'space-between',
+          border: '2px solid #27313d',
+          borderRadius: '24px',
+          padding: '56px',
+          background: '#111820',
         }}
       >
-        {/* biome-ignore lint/performance/noImgElement: ImageResponse context requires img element */}
-        <img
-          src={RESUME_DATA.avatarUrl}
-          alt={RESUME_DATA.name}
-          style={{
-            width: "150px",
-            height: "150px",
-            borderRadius: "10%",
-            marginBottom: "2rem",
-          }}
-        />
         <div
           style={{
-            fontSize: "3rem",
-            fontWeight: "bold",
-            color: "#333",
-            marginBottom: "1rem",
+            display: 'flex',
+            alignItems: 'center',
+            gap: '24px',
           }}
         >
-          {RESUME_DATA.name}
+          <div
+            style={{
+              width: '76px',
+              height: '76px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              border: '2px solid #70e38f',
+              borderRadius: '16px',
+              color: '#70e38f',
+              fontSize: '32px',
+              fontWeight: 700,
+            }}
+          >
+            {RESUME_DATA.initials}
+          </div>
+          <div style={{ color: '#70e38f', fontSize: '24px' }}>hellovg.win</div>
         </div>
         <div
           style={{
-            fontSize: "1.5rem",
-            color: "#666",
-            maxWidth: "600px",
-            lineHeight: "1.4",
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '22px',
+            maxWidth: '980px',
           }}
         >
-          {RESUME_DATA.about}
+          <div style={{ fontSize: '60px', fontWeight: 700, lineHeight: 1.08 }}>
+            {RESUME_DATA.name}
+          </div>
+          <div style={{ color: '#aab5c2', fontSize: '30px', lineHeight: 1.35 }}>
+            Enterprise .NET &amp; ERP engineer focused on modernization, SQL Server, and reliable
+            operations.
+          </div>
         </div>
         <div
           style={{
-            display: "flex",
-            marginTop: "2rem",
-            gap: "1rem",
+            display: 'flex',
+            gap: '28px',
+            color: '#77ddeb',
+            fontSize: '21px',
           }}
         >
-          {RESUME_DATA.contact.email && (
-            <div style={{ fontSize: "1rem", color: "#666" }}>
-              {RESUME_DATA.personalWebsiteUrl}
-            </div>
-          )}
+          <div>.NET Core</div>
+          <div>SQL Server</div>
+          <div>ERP systems</div>
+          <div>Azure AI</div>
         </div>
       </div>
     </div>,

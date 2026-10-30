@@ -33,10 +33,7 @@ export default function BackgroundAnimation() {
       speeds = speeds.slice(0, cols);
     };
 
-    resize();
-    window.addEventListener('resize', resize);
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const draw = () => {
       // Translucent black overlay creates the fading trail effect
@@ -64,24 +61,65 @@ export default function BackgroundAnimation() {
       }
     };
 
-    let rafId: number;
+    let rafId: number | undefined;
+    let lastFrame = 0;
 
-    if (prefersReduced) {
-      // Single static frame for reduced-motion users
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      draw();
-    } else {
-      const loop = () => {
+    const stop = () => {
+      if (rafId !== undefined) {
+        cancelAnimationFrame(rafId);
+        rafId = undefined;
+      }
+    };
+
+    const loop = (timestamp: number) => {
+      if (!document.documentElement.classList.contains('dark') || document.hidden) {
+        rafId = undefined;
+        return;
+      }
+
+      if (timestamp - lastFrame >= 1000 / 30) {
         draw();
+        lastFrame = timestamp;
+      }
+
+      rafId = requestAnimationFrame(loop);
+    };
+
+    const syncAnimation = () => {
+      stop();
+
+      if (!document.documentElement.classList.contains('dark')) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+
+      resize();
+
+      if (motionQuery.matches) {
+        draw();
+      } else if (!document.hidden) {
+        lastFrame = 0;
         rafId = requestAnimationFrame(loop);
-      };
-      loop();
-    }
+      }
+    };
+
+    const themeObserver = new MutationObserver(syncAnimation);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', syncAnimation);
+    motionQuery.addEventListener('change', syncAnimation);
+    syncAnimation();
 
     return () => {
       window.removeEventListener('resize', resize);
-      cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', syncAnimation);
+      motionQuery.removeEventListener('change', syncAnimation);
+      themeObserver.disconnect();
+      stop();
     };
   }, []);
 

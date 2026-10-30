@@ -4,7 +4,7 @@ import { getAllPosts } from '@/lib/blog';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://hellovg.win';
+  const baseUrl = 'https://cv.hellovg.win';
   const posts = getAllPosts();
 
   const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({

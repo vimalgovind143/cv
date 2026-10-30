@@ -4,7 +4,7 @@ import { TerminalWindow } from '@/components/TerminalWindow';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Blog - Mr Vimal Govind Markkasseri',
+  title: 'Blog',
   description:
     'Articles about software engineering, system architecture, web development, and emerging technologies.',
   keywords: [
@@ -19,10 +19,10 @@ export const metadata: Metadata = {
     'React',
     'TypeScript',
     'technical blog',
-    'Mr Vimal Govind Markkasseri',
+    'Vimal Govind Markkasseri',
   ],
   alternates: {
-    canonical: 'https://hellovg.win/blog',
+    canonical: 'https://cv.hellovg.win/blog',
   },
 };
 
