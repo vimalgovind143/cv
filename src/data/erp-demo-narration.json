@@ -1,0 +1,27 @@
+[
+  {
+    "start": 0,
+    "end": 9.216,
+    "text": "A payroll total is off by ten fils. A small difference, but it needs an explanation. Start with the ticket, and confirm the scope."
+  },
+  {
+    "start": 9.216,
+    "end": 17.616,
+    "text": "Compare the line amounts with the summary. There it is: two different rounding paths. Confirm the business rule before changing the code."
+  },
+  {
+    "start": 17.616,
+    "end": 29.4,
+    "text": "Give the coding agent a precise task. Follow the confirmed rounding rule. Preserve posted payroll, add a regression check, and propose a patch for review."
+  },
+  {
+    "start": 29.4,
+    "end": 41.232,
+    "text": "Now verify the behavior. Check rounding boundaries, negative adjustments, and posted records. The tests pass. The engineer reviews the change before release."
+  },
+  {
+    "start": 41.232,
+    "end": 51.504,
+    "text": "The totals match. Explain the correction, record the release, and close the ticket. From a business problem to a reviewed, verified solution."
+  }
+]

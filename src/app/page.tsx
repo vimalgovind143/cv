@@ -8,6 +8,7 @@ import { Reveal } from '@/components/motion';
 import { getAllPosts } from '@/lib/blog';
 import { generatePersonStructuredData } from '@/lib/structured-data';
 import { CopyEmailButton } from '@/components/CopyEmailButton';
+import { ErpIssueDemo } from '@/components/ErpIssueDemo';
 
 export const metadata: Metadata = {
   title: `${RESUME_DATA.name} - Enterprise .NET & ERP Engineer`,
@@ -37,6 +38,7 @@ const techStack = [
   'Azure',
   'Semantic Kernel',
   'Azure OpenAI',
+  'MCP',
 ];
 
 const featuredProjects = RESUME_DATA.projects.slice(0, 3);
@@ -84,7 +86,9 @@ export default function HomePage() {
             className="text-muted-foreground mt-6 max-w-2xl text-lg leading-8"
           >
             I help teams modernize legacy platforms, design maintainable .NET services, and keep
-            SQL-heavy enterprise applications fast, observable, and supportable.
+            SQL-heavy enterprise applications fast and supportable. I also direct coding agents in
+            professional workflows, with engineering ownership of architecture, review, testing, and
+            delivery.
           </Reveal>
           <Reveal
             as="div"
@@ -199,6 +203,8 @@ export default function HomePage() {
           </TerminalWindow>
         </Reveal>
       </section>
+
+      <ErpIssueDemo />
 
       <section className="mb-16">
         <Reveal as="div" className="mb-6 flex items-center justify-between">

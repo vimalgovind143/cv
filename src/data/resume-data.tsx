@@ -8,9 +8,9 @@ export const RESUME_DATA: ResumeData = {
   location: 'Manama, Bahrain GMT+3',
   locationLink: 'https://www.google.com/maps/place/bahrain',
   about:
-    'Enterprise software engineer specializing in reliable ERP systems, .NET modernization, SQL Server, and practical AI-assisted workflows.',
+    'Enterprise software engineer specializing in reliable ERP systems, .NET modernization, SQL Server, and professional agentic development.',
   summary:
-    'Enterprise software engineer with 16+ years of experience across ERP delivery, modernization, and production operations. I design maintainable .NET and SQL Server systems, improve reliability and release workflows, and apply AI only where it makes business processes measurably clearer or faster.',
+    'Enterprise software engineer with 16+ years of experience across ERP delivery, modernization, and production operations. I design maintainable .NET and SQL Server systems, improve reliability and release workflows, and practice agentic development professionally, directing AI tools to generate code while owning architecture, review, testing, and delivery. My toolkit includes Codex, Claude Code, Grok, Semantic Kernel, and MCP (Model Context Protocol).',
   avatarUrl: 'https://avatars.githubusercontent.com/u/72629651?v=4',
   personalWebsiteUrl: 'https://cv.hellovg.win',
   contact: {
@@ -66,6 +66,7 @@ export const RESUME_DATA: ResumeData = {
         'Architected and executed legacy-system migrations to modern cloud infrastructure with zero downtime.',
         'Introduced automated deployment pipelines that reduced release cycles by 75%.',
         'Established proactive monitoring and incident practices that reduced critical system downtime by 90%.',
+        'Practice agentic development professionally, directing AI tools to generate code while owning architecture, review, testing, and delivery. Use Codex, Claude Code, and Grok alongside Semantic Kernel and MCP in professional workflows.',
         'Mentor technical teams and define reliability, performance, and supportability standards across ERP products.',
       ],
     },
@@ -130,6 +131,11 @@ export const RESUME_DATA: ResumeData = {
     'Inventory Management',
     'Business Process Analysis',
     'Performance Optimization',
+    'Agentic Development',
+    'Codex',
+    'Claude Code',
+    'Grok',
+    'MCP',
     'Semantic Kernel',
     'Azure OpenAI',
     'Microsoft.Extensions.AI',

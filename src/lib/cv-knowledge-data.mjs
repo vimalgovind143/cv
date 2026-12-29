@@ -10,7 +10,7 @@
 // fabricated numbers, so when in doubt copy text verbatim from the
 // resume data file rather than paraphrasing.
 
-export const CV_KNOWLEDGE_VERSION = '2026-10-30.3';
+export const CV_KNOWLEDGE_VERSION = '2026-12-11.2';
 
 export const CV_OUT_OF_SCOPE_MESSAGE =
   "I can only answer from Vimal's CV, projects, skills, blog topics, and contact details. Ask me about his ERP work, .NET background, AI experience, Semantic Kernel, or email him at hey@hellovg.win.";
@@ -31,7 +31,7 @@ export const CV_KNOWLEDGE = [
     title: 'Profile',
     section: 'profile',
     content:
-      'Vimal Govind Markkasseri is an enterprise software engineer based in Manama, Bahrain (GMT+3). He has 16+ years of experience across ERP delivery, modernization, and production operations, spanning .NET Core, ASP.NET, SQL Server, modern web technologies (React, Angular, TypeScript), cloud infrastructure (Azure, Docker, Kubernetes), and applied AI with Semantic Kernel and Azure OpenAI. He focuses on clarity, reliability, and long-term maintainability.',
+      'Vimal Govind Markkasseri is an enterprise software engineer based in Manama, Bahrain (GMT+3). He has 16+ years of experience across ERP delivery, modernization, and production operations, spanning .NET Core, ASP.NET, SQL Server, modern web technologies (React, Angular, TypeScript), cloud infrastructure (Azure, Docker, Kubernetes), and applied AI with Semantic Kernel and Azure OpenAI. He practices agentic development professionally, directing AI tools to generate code while owning architecture, review, testing, and delivery. His toolkit includes Codex, Claude Code, Grok, Semantic Kernel, and MCP (Model Context Protocol). He focuses on clarity, reliability, and long-term maintainability.',
     url: '/',
     tags: ['profile', 'summary', 'senior', 'full stack', 'bahrain', 'manama', 'gmt+3', 'erp', '.net', 'sql server'],
     priority: 5,
@@ -57,7 +57,7 @@ export const CV_KNOWLEDGE = [
     title: 'Current Role: Support Manager at Al Amthal Group',
     section: 'work',
     content:
-      'Vimal is Support Manager at Al Amthal Group BSC Closed in Manama, Bahrain, from 2016 to current. He leads the software support and operations division, overseeing critical enterprise applications and infrastructure. Key wins include: architected and executed migration of legacy systems to modern cloud infrastructure with zero downtime, implementing automated deployment pipelines that reduced release cycles by 75%. Established proactive monitoring and incident management protocols, reducing critical system downtime by 90%. Expert in enterprise solutions including formula-based payroll, general ledger accounting, sales order management, microfinance platforms, and multi-warehouse inventory systems. Mentors technical teams and establishes best practices for system reliability and performance optimization.',
+      'Vimal is Support Manager at Al Amthal Group BSC Closed in Manama, Bahrain, from 2016 to current. He leads the software support and operations division, overseeing critical enterprise applications and infrastructure. Key wins include: architected and executed migration of legacy systems to modern cloud infrastructure with zero downtime, implementing automated deployment pipelines that reduced release cycles by 75%. Established proactive monitoring and incident management protocols, reducing critical system downtime by 90%. Expert in enterprise solutions including formula-based payroll, general ledger accounting, sales order management, microfinance platforms, and multi-warehouse inventory systems. Practices agentic development professionally, directing AI tools to generate code while owning architecture, review, testing, and delivery. Uses Codex, Claude Code, and Grok alongside Semantic Kernel and MCP in professional workflows. Mentors technical teams and establishes best practices for system reliability and performance optimization.',
     url: '/about',
     tags: ['support manager', 'al amthal', 'current role', '2016', 'bahrain', 'downtime', 'release cycles', 'monitoring', 'erp', '.net', 'sql server'],
     priority: 5,
@@ -185,12 +185,12 @@ export const CV_KNOWLEDGE = [
     audience: ['technical'],
   },
   {
-    title: 'Applied AI Skills',
+    title: 'Applied AI & Agentic Development Skills',
     section: 'skills',
     content:
-      'Applied AI: Semantic Kernel, Azure OpenAI, Microsoft.Extensions.AI, AI agents, function calling, RAG (retrieval-augmented generation), prompt engineering, machine learning fundamentals, data analysis. Vimal designs AI features for support-friendly automation — human-in-the-loop by default, with explicit handoff to email/operator when confidence is low.',
+      'Applied AI and agentic development: Codex, Claude Code, Grok, MCP (Model Context Protocol), Semantic Kernel, Azure OpenAI, Microsoft.Extensions.AI, AI agents, function calling, RAG (retrieval-augmented generation), prompt engineering, machine learning fundamentals, data analysis. Vimal practices agentic development professionally, directing AI tools to generate code while owning architecture, review, testing, and delivery. He designs AI features for support-friendly automation — human-in-the-loop by default, with explicit handoff to email/operator when confidence is low.',
     url: '/about',
-    tags: ['ai', 'semantic kernel', 'sk', 'azure openai', 'aoai', 'microsoft.extensions.ai', 'ai agents', 'function calling', 'rag', 'retrieval', 'prompt engineering', 'machine learning', 'data analysis'],
+    tags: ['agentic development', 'agentic coding', 'coding agents', 'codex', 'claude code', 'grok', 'mcp', 'model context protocol', 'ai', 'semantic kernel', 'sk', 'azure openai', 'aoai', 'microsoft.extensions.ai', 'ai agents', 'function calling', 'rag', 'retrieval', 'prompt engineering', 'machine learning', 'data analysis'],
     priority: 5,
     audience: ['technical'],
   },
@@ -384,5 +384,25 @@ export const CV_KNOWLEDGE = [
       'Seven October 2026 enterprise modernization and AI blog posts',
       'Topics: Microsoft Agent Framework convergence, MCP tool boundaries, Computer-Use & browser agents vs APIs, SQL Server 2025 native vector & JSON, Small Reasoning Models at the edge with Workers AI, .NET 10 LTS / EF Core 10 ERP notes, and agentic coding workflows with AGENTS.md and deterministic test gates',
     ],
+  },
+  {
+    title: 'December 2026 ERP and Agent Engineering Articles',
+    section: 'blog',
+    content:
+      'Two December 2026 articles cover A2A and MCP in ERP agent handoffs, including task contracts and authorized invoice investigations, and turning ERP agent traces into regression tests using a stock availability example.',
+    url: '/blog',
+    tags: ['blog', 'a2a', 'agent2agent', 'mcp', 'erp', 'agent handoffs', 'agent traces', 'regression tests', 'evaluations'],
+    priority: 4,
+    audience: ['technical'],
+  },
+  {
+    title: '.NET 11 Release and ERP Modernization Article',
+    section: 'blog',
+    content:
+      "Vimal's .NET 11 release article covers C# 15 unions, ASP.NET Core 11 asynchronous validation and OpenAPI 3.2, EF Core 11 FullJoin support, runtime and SDK changes, and choosing between .NET 10 LTS and .NET 11 STS for ERP workloads.",
+    url: '/blog/dotnet-11-release-erp-features',
+    tags: ['blog', '.net 11', 'c# 15', 'asp.net core 11', 'ef core 11', 'fulljoin', 'erp', 'sts'],
+    priority: 4,
+    audience: ['technical'],
   },
 ];

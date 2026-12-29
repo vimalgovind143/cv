@@ -55,8 +55,13 @@ const skillGroups = [
     ],
   },
   {
-    title: 'Applied AI',
+    title: 'Applied AI & Agentic Development',
     skills: [
+      'Agentic Development',
+      'Codex',
+      'Claude Code',
+      'Grok',
+      'MCP',
       'Semantic Kernel',
       'Azure OpenAI',
       'Microsoft.Extensions.AI',
@@ -125,7 +130,7 @@ export default function AboutPage() {
             <div>
               <p className="text-muted-foreground font-mono text-xs">Operating style</p>
               <p className="text-foreground mt-1">
-                Reliable delivery, modernization, supportability, practical AI
+                Agentic development, engineering ownership, reliable delivery
               </p>
             </div>
           </div>
