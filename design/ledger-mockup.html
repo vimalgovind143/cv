@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vimal Govind: homepage mockup, ledger direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #eaf1eb;
+    --ink: #10241b;
+    --ink-2: #42584c;
+    --rule: #b3c8b9;
+    --margin: #bf3a32;
+    --link: #1b4a91;
+    --mark: #d9e6db;
+    --label: 10rem;
+    --figure: 19rem;
+    --gutter: 1.75rem;
+  }
+  /* Dark mode is the carbon copy: indigo sheet, pale strokes. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      color-scheme: dark;
+      --paper: #161b2e; --ink: #e2e7f4; --ink-2: #a5afcc; --rule: #363f61;
+      --margin: #f0796f; --link: #a3bcff; --mark: #212842;
+    }
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --paper: #161b2e; --ink: #e2e7f4; --ink-2: #a5afcc; --rule: #363f61;
+    --margin: #f0796f; --link: #a3bcff; --mark: #212842;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 1.0625rem/1.55 Archivo, 'Helvetica Neue', Arial, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* The sheet: one red margin rule separates the words from the figures, top to bottom. */
+  .sheet { position: relative; max-width: 80rem; margin: 0 auto; padding: 0 2rem; }
+  .sheet::before {
+    content: ''; position: absolute; top: 0; bottom: 0; right: calc(2rem + var(--figure));
+    border-left: 3px double var(--margin); pointer-events: none;
+  }
+  .row {
+    display: grid; column-gap: var(--gutter);
+    grid-template-columns: var(--label) minmax(0, 1fr) calc(var(--figure) - var(--gutter));
+  }
+  .wide { grid-column: 1 / 3; padding-right: 1.5rem; }
+  .label { color: var(--ink-2); }
+  h1, h2, .big, .step h3, summary .title, .mail { word-spacing: 0.08em; }
+  .fig { text-align: right; font-weight: 600; }
+
+  header.row { align-items: baseline; padding: 1.5rem 0; }
+  header .name { font-weight: 600; text-decoration: none; color: var(--ink); }
+  header nav { display: flex; gap: 1.5rem; }
+  header .fig { font-weight: 400; color: var(--ink-2); }
+  header .fig button { text-decoration: underline; text-underline-offset: 0.2em; padding: 0.4rem 0; }
+
+  .hero { padding: clamp(2rem, 4vw, 3.5rem) 0 2.75rem; align-items: end; }
+  h1 {
+    font-size: clamp(2.5rem, 5.6vw, 4.9rem); line-height: 0.98; letter-spacing: -0.015em;
+    font-weight: 600; font-stretch: 74%; text-wrap: balance;
+  }
+  .hero .lead { margin-top: 1.75rem; max-width: 36rem; font-size: 1.1875rem; color: var(--ink-2); text-wrap: pretty; }
+  .hero .go { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; align-items: center; }
+  .btn { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; padding: 0.7rem 1.25rem; font-weight: 600; }
+  .btn:hover { background: var(--link); }
+  .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  .portrait p { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--ink-2); }
+
+  .line { border-top: 1px solid var(--rule); padding: 0.85rem 0; align-items: baseline; }
+  .proof .line:last-child { border-bottom: 1px solid var(--rule); }
+  .big { font-size: 1.625rem; font-stretch: 78%; line-height: 1.2; }
+
+  section { padding-top: clamp(4.5rem, 10vw, 8rem); }
+  h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.05; font-weight: 600; font-stretch: 78%; letter-spacing: -0.01em; text-wrap: balance; }
+  .intro { margin-top: 0.9rem; max-width: 38rem; color: var(--ink-2); }
+  .head { padding-bottom: 2.25rem; }
+  #work { padding-top: 1.5rem; }
+  #work .head { padding-bottom: 1.25rem; }
+
+  /* Signature: responsibilities add up in the figure column as the career is read. */
+  .entry { align-items: start; }
+  .steps { grid-column: 1 / 3; }
+  .step {
+    display: grid; grid-template-columns: var(--label) minmax(0, 1fr); column-gap: var(--gutter);
+    border-top: 1px solid var(--rule); padding: 1.75rem 1.5rem 4.5rem 0;
+  }
+  .step .label { transition: color 0.2s; }
+  .step.on .label { color: var(--margin); font-weight: 600; }
+  .step h3 { font-size: 1.375rem; line-height: 1.25; font-weight: 600; font-stretch: 88%; }
+  .step p { margin-top: 0.5rem; max-width: 34rem; color: var(--ink-2); }
+  .step pre {
+    margin: 1rem 0 0; padding: 0.9rem 1rem; background: var(--mark); overflow-x: auto;
+    font: 400 0.875rem/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; max-width: 40rem;
+  }
+  .step pre del { text-decoration: none; color: var(--margin); }
+  .step pre ins { text-decoration: none; font-weight: 700; }
+  .checks { margin-top: 1rem; max-width: 34rem; }
+  .checks li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; border-top: 1px solid var(--rule); }
+  .checks b { font-weight: 600; }
+
+  .recon { position: sticky; top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+  .recon .years { font-size: 1.125rem; color: var(--ink-2); }
+  .recon .years b { font-size: 4.5rem; line-height: 0.9; font-weight: 600; font-stretch: 74%; color: var(--ink); margin-right: 0.35rem; }
+  .held { margin-top: 1.25rem; }
+  .held li { border-top: 1px solid var(--rule); padding: 0.55rem 0; color: var(--ink-2); opacity: 0; transition: opacity 0.25s; }
+  .held li.in { opacity: 1; }
+  .held li.at { color: var(--ink); font-weight: 600; }
+  .balance { height: 6px; border: solid var(--ink); border-width: 2px 0; transform: scaleX(0); transform-origin: right; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .recon.done .balance { transform: scaleX(1); }
+
+  details { border-top: 1px solid var(--rule); }
+  .work > details:last-of-type { border-bottom: 1px solid var(--rule); }
+  summary { cursor: pointer; padding: 1.15rem 0; align-items: baseline; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary .what { padding-right: 1.5rem; }
+  summary .title { display: block; font-size: 1.375rem; font-weight: 600; font-stretch: 88%; line-height: 1.25; }
+  summary .title::after { content: '+'; margin-left: 0.5rem; color: var(--link); font-weight: 400; }
+  details[open] summary .title::after { content: '\2212'; }
+  summary:hover .title { color: var(--link); }
+  .more { padding: 0 0 1.75rem; }
+  .more > div { grid-column: 2; padding-right: 1.5rem; }
+  .more p { max-width: 36rem; }
+  .more .meta { margin-top: 0.6rem; color: var(--ink-2); font-size: 0.9375rem; }
+  .more a { display: inline-block; margin-top: 0.8rem; }
+  .after { padding-top: 1.25rem; }
+  .after a { grid-column: 2; }
+
+  .writing h3 { font-size: 1.0625rem; font-weight: 600; padding: 0 0 0.75rem; }
+  .writing .group + .group { margin-top: 2.75rem; }
+  .writing .line a { color: var(--ink); text-decoration: none; font-weight: 500; padding-right: 1.5rem; }
+  .writing .line:hover a { color: var(--link); text-decoration: underline; }
+  .writing .fig { font-weight: 400; color: var(--ink-2); }
+
+  .contact { padding-bottom: 5rem; }
+  .contact .mail { display: inline-block; margin-top: 1.5rem; font-size: clamp(1.7rem, 4.2vw, 3.4rem); font-weight: 600; font-stretch: 78%; line-height: 1.1; }
+  .contact .also { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; align-items: baseline; }
+  .contact .also button { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; padding: 0.4rem 0; }
+  .contact .side { align-self: end; text-align: right; color: var(--ink-2); }
+  footer.row { border-top: 1px solid var(--rule); padding: 1.25rem 0 2rem; color: var(--ink-2); font-size: 0.9375rem; }
+
+  @media (max-width: 60rem) {
+    :root { --label: 7.5rem; --figure: 14rem; --gutter: 1.25rem; }
+    .recon .years b { font-size: 3.25rem; }
+  }
+  /* Phone: one column. The margin rule moves to the left edge and figures sit under their entry. */
+  @media (max-width: 46rem) {
+    .sheet { padding: 0 1.25rem 0 1.75rem; }
+    .sheet::before { right: auto; left: 0.75rem; }
+    .row, .step { grid-template-columns: minmax(0, 1fr); }
+    .wide, .steps, .more > div, .after a { grid-column: 1; padding-right: 0; }
+    .fig { text-align: left; }
+    header.row { grid-template-columns: 1fr auto; row-gap: 0.75rem; }
+    header nav { grid-row: 2; grid-column: 1 / 3; gap: 1.25rem; }
+    header nav a { padding: 0.4rem 0; }
+    .hero { padding-top: 1.5rem; row-gap: 2rem; }
+    .portrait { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; align-items: end; }
+    .portrait p { margin: 0; }
+    .proof .line { grid-template-columns: minmax(0, 1fr) auto; }
+    .proof .line .label { grid-column: 1 / 3; }
+    .proof .big { font-size: 1.25rem; text-align: right; }
+    .step pre { white-space: pre-wrap; font-size: 0.8125rem; }
+    .step { padding: 1.25rem 0 1.75rem; row-gap: 0.25rem; }
+    .step.on .label { color: var(--ink-2); font-weight: 400; }
+    .recon { position: static; }
+    summary { row-gap: 0.3rem; }
+    summary .fig { font-size: 1.25rem; }
+    .writing .line { row-gap: 0.15rem; }
+    .writing .fig { display: none; }
+    .contact .side { text-align: left; margin-top: 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="row">
+    <a class="name" href="#top">Vimal Govind</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a><a href="#writing">Writing</a><a href="#cv">CV</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="fig"><button type="button" id="theme">Dark copy</button></div>
+  </header>
+
+  <main id="top">
+    <div class="row hero">
+      <div class="wide">
+        <h1>I design, build and modernize the ERP systems companies run on.</h1>
+        <p class="lead">Enterprise software engineer in Manama, Bahrain. Since 2008 I've taken payroll, accounting, inventory and trading systems from design to production on .NET and SQL Server.</p>
+        <div class="go"><a class="btn" href="#contact">Email me</a><a href="#path">How I got here</a></div>
+      </div>
+      <div class="portrait">
+        <img src="https://avatars.githubusercontent.com/u/72629651?v=4" alt="Vimal Govind" width="460" height="460">
+        <p>Available for backend and modernization work</p>
+      </div>
+    </div>
+
+    <section id="work" class="work" aria-labelledby="work-h">
+      <div class="row head"><div class="wide">
+        <h2 id="work-h">Nine projects across the business</h2>
+      </div></div>
+
+      <details><summary class="row"><span class="label">Payroll</span><span class="what"><span class="title">Enterprise payroll system</span></span><span class="fig big">50% faster runs</span></summary>
+        <div class="row more"><div><p>A formula-based salary engine for several companies, covering allowances, deductions and statutory rules.</p><p class="meta">Backend engineering and domain design. ASP.NET Core, SQL Server, Entity Framework.</p><a href="#work">Read the case study</a></div></div></details>
+      <details><summary class="row"><span class="label">Modernization</span><span class="what"><span class="title">Legacy ERP to .NET Core</span></span><span class="fig big">60% faster system</span></summary>
+        <div class="row more"><div><p>Moved monolithic ERP applications to .NET Core with Clean Architecture, containers and cloud deployment.</p><p class="meta">Technical leadership and architecture. ASP.NET Core, EF Core, Docker, Azure.</p><a href="#work">Read the case study</a></div></div></details>
+      <details><summary class="row"><span class="label">Finance</span><span class="what"><span class="title">Integrated accounting system</span></span><span class="fig big">Real-time ledger</span></summary>
+        <div class="row more"><div><p>A multi-company general ledger with inter-company reconciliation, period-end closing and audit trails.</p><p class="meta">Architecture and backend engineering. ASP.NET Core, SQL Server, Angular.</p></div></div></details>
+      <details><summary class="row"><span class="label">Sales</span><span class="what"><span class="title">Trading and sales platform</span></span><span class="fig big">Automated pricing</span></summary>
+        <div class="row more"><div><p>Versioned contracts, formula-based pricing, multi-currency billing and settlement for complex trades.</p><p class="meta">Solution architecture and full-stack delivery. ASP.NET Core, SQL Server, Angular, Redis.</p></div></div></details>
+      <details><summary class="row"><span class="label">Operations</span><span class="what"><span class="title">Inventory management platform</span></span><span class="fig big">Live stock</span></summary>
+        <div class="row more"><div><p>Stock tracking across several warehouses, with safety-stock calculations and automated reordering.</p><p class="meta">Backend engineering and data design. ASP.NET Core, SQL Server.</p></div></div></details>
+      <details><summary class="row"><span class="label">Lending</span><span class="what"><span class="title">Microfinance management system</span></span><span class="fig big">Full audit trail</span></summary>
+        <div class="row more"><div><p>Loan workflows, custom repayment schedules, collateral and automated payment reconciliation.</p><p class="meta">Full-stack engineering. ASP.NET, SQL Server, Angular.</p></div></div></details>
+      <details><summary class="row"><span class="label">Applied AI</span><span class="what"><span class="title">ERP workflow assistant</span></span><span class="fig big">Human-reviewed</span></summary>
+        <div class="row more"><div><p>An assistant design that looks up balances, explains payroll exceptions and drafts approvals. A person reviews every sensitive action.</p><p class="meta">Solution architecture and workflow design. Semantic Kernel, Azure OpenAI, .NET.</p><a href="#work">Read the case study</a></div></div></details>
+      <details><summary class="row"><span class="label">Workflow</span><span class="what"><span class="title">Document processing and approvals</span></span><span class="fig big">Traceable approvals</span></summary>
+        <div class="row more"><div><p>Automated routing, validation rules and approval workflows with audit logging.</p><p class="meta">Workflow architecture and full-stack engineering. ASP.NET Core, SQL Server, Angular.</p></div></div></details>
+      <details><summary class="row"><span class="label">Analytics</span><span class="what"><span class="title">Reporting dashboards</span></span><span class="fig big">Live KPIs</span></summary>
+        <div class="row more"><div><p>Operational and executive reporting with ad-hoc queries and trend analysis.</p><p class="meta">Backend and reporting engineering. ASP.NET Core, SQL Server.</p></div></div></details>
+    </section>
+
+    <section id="path" aria-labelledby="path-h">
+      <div class="row head"><div class="wide">
+        <h2 id="path-h">From writing modules to owning the platform</h2>
+        <p class="intro">Eighteen years with one group of companies, taking on more of the system each time.</p>
+      </div></div>
+      <div class="row entry">
+        <ol class="steps">
+          <li class="step" data-s="1"><span class="label">2008 to 2012</span><div>
+            <h3>I built the modules</h3>
+            <p>Software Engineer. I turned operating rules for payroll, accounting and inventory into application logic people could maintain.</p>
+            <ul class="checks"><li>Business-critical ERP modules</li><li>Faster SQL Server data access</li></ul></div></li>
+          <li class="step" data-s="2"><span class="label">2012 to 2016</span><div>
+            <h3>I designed the systems</h3>
+            <p>Senior Software Engineer. I led architecture and delivery, and set code practices the whole team adopted.</p>
+            <ul class="checks"><li>Payroll engine for several jurisdictions</li><li>Multi-company accounting with a real-time ledger</li><li>Warehouse tracking and automated reordering</li></ul></div></li>
+          <li class="step" data-s="3"><span class="label">2016 to today</span><div>
+            <h3>I run and modernize the platform</h3>
+            <p>Support Manager. I lead engineering support and operations, move legacy systems to modern infrastructure, and mentor technical teams.</p>
+            <ul class="checks"><li>Cloud migration <b>Zero downtime</b></li><li>Release cycle <b>75% shorter</b></li><li>Critical downtime <b>90% lower</b></li></ul></div></li>
+          <li class="step" data-s="4"><span class="label">Now</span><div>
+            <h3>I direct AI agents as part of delivery</h3>
+            <p>Coding agents write part of the code. I own the architecture, review, testing and release.</p>
+            <ul class="checks"><li>Claude Code, Codex and Grok for development</li><li>Semantic Kernel and MCP in professional workflows</li></ul></div></li>
+        </ol>
+        <aside class="recon done" id="recon" aria-label="Responsibility so far">
+          <p class="years"><b id="yrs">18</b> years in</p>
+          <ul class="held">
+            <li class="in" data-from="1">Modules</li>
+            <li class="in" data-from="2">Architecture</li>
+            <li class="in" data-from="3">Operations and modernization</li>
+            <li class="in at" data-from="4">AI-assisted delivery</li>
+          </ul>
+          <div class="balance" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="writing" class="writing" aria-labelledby="writing-h">
+      <div class="row head"><div class="wide">
+        <h2 id="writing-h">Notes from the work</h2>
+      </div></div>
+      <div class="group">
+        <h3>ERP and .NET</h3>
+        <div class="row line"><span class="label">11 Dec 2026</span><a href="#writing">.NET 11 Is Here: C# 15, ASP.NET Core, and EF Core Changes Worth Testing</a><span class="fig">.NET</span></div>
+        <div class="row line"><span class="label">21 Aug 2026</span><a href="#writing">Retries and Idempotency: Protecting Business Operations</a><span class="fig">Architecture</span></div>
+        <div class="row line"><span class="label">26 Jun 2026</span><a href="#writing">Reliable ERP Events: Where the Transactional Outbox Fits</a><span class="fig">Architecture</span></div>
+      </div>
+      <div class="group">
+        <h3>AI agents in business software</h3>
+        <div class="row line"><span class="label">11 Dec 2026</span><a href="#writing">Turn ERP Agent Traces Into Regression Tests</a><span class="fig">Production</span></div>
+        <div class="row line"><span class="label">14 Nov 2026</span><a href="#writing">When an AI Agent Makes the Wrong Change: Designing Recovery for ERP Systems</a><span class="fig">Production</span></div>
+        <div class="row line"><span class="label">14 Nov 2026</span><a href="#writing">AI Agents Need Their Own Identity: Permissions Beyond API Keys</a><span class="fig">Security</span></div>
+      </div>
+      <div class="row after"><a href="#writing">All 46 articles</a></div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <div class="row">
+        <div class="wide">
+          <h2 id="contact-h">Planning an ERP build or a modernization?</h2>
+          <a class="mail" href="mailto:hey@hellovg.win">hey@hellovg.win</a>
+          <div class="also">
+            <button type="button" id="copy" aria-live="polite">Copy address</button>
+            <a href="https://www.linkedin.com/in/vimalgovind/">LinkedIn</a>
+            <a href="https://github.com/vimalgovind143">GitHub</a>
+            <a href="#contact">Ask the CV assistant</a>
+          </div>
+        </div>
+        <p class="side">Manama, Bahrain<br>GMT+3</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="row" id="cv">
+    <span>2026</span><span>New articles by <a href="#contact">email</a> or <a href="#contact">RSS</a></span><span class="fig" style="font-weight:400"><a href="#cv">Print the CV</a></span>
+  </footer>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  // The right column adds each responsibility as its period is read. Without JS all of them show.
+  const years = { 1: 4, 2: 8, 3: 18, 4: 18 };
+  const LAST = 4;
+  const steps = [...document.querySelectorAll('.step')];
+  const phone = matchMedia('(max-width: 46rem)');
+  let current = 0;
+  function show(n) {
+    if (n === current) return;
+    current = n;
+    $('yrs').textContent = years[n];
+    $('recon').classList.toggle('done', n === LAST);
+    document.querySelectorAll('.held li').forEach((li) => {
+      li.classList.toggle('in', +li.dataset.from <= n);
+      li.classList.toggle('at', +li.dataset.from === n);
+    });
+    steps.forEach((s) => s.classList.toggle('on', +s.dataset.s === n));
+  }
+  function track() {
+    if (phone.matches) return show(LAST);
+    const line = innerHeight * 0.45;
+    let n = 1;
+    for (const s of steps) if (s.getBoundingClientRect().top < line) n = +s.dataset.s;
+    show(n);
+  }
+  addEventListener('scroll', track, { passive: true });
+  addEventListener('resize', track);
+  track();
+
+  const dark = () => {
+    const t = document.documentElement.dataset.theme;
+    return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  };
+  const label = () => ($('theme').textContent = dark() ? 'Light copy' : 'Dark copy');
+  $('theme').onclick = () => { document.documentElement.dataset.theme = dark() ? 'light' : 'dark'; label(); };
+  label();
+
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText('hey@hellovg.win'); $('copy').textContent = 'Address copied'; }
+    catch { $('copy').textContent = 'Select the address to copy it'; }
+  };
+</script>
+</body>
+</html>

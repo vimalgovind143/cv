@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vimal Govind: homepage mockup, ledger direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #eaf1eb;
+    --ink: #10241b;
+    --ink-2: #42584c;
+    --rule: #b3c8b9;
+    --margin: #bf3a32;
+    --link: #1b4a91;
+    --mark: #d9e6db;
+    --label: 10rem;
+    --figure: 19rem;
+    --gutter: 1.75rem;
+  }
+  /* Dark mode is the carbon copy: indigo sheet, pale strokes. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      color-scheme: dark;
+      --paper: #161b2e; --ink: #e2e7f4; --ink-2: #a5afcc; --rule: #363f61;
+      --margin: #f0796f; --link: #a3bcff; --mark: #212842;
+    }
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --paper: #161b2e; --ink: #e2e7f4; --ink-2: #a5afcc; --rule: #363f61;
+    --margin: #f0796f; --link: #a3bcff; --mark: #212842;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 1.0625rem/1.55 Archivo, 'Helvetica Neue', Arial, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* The sheet: one red margin rule separates the words from the figures, top to bottom. */
+  .sheet { position: relative; max-width: 80rem; margin: 0 auto; padding: 0 2rem; }
+  .sheet::before {
+    content: ''; position: absolute; top: 0; bottom: 0; right: calc(2rem + var(--figure));
+    border-left: 3px double var(--margin); pointer-events: none;
+  }
+  .row {
+    display: grid; column-gap: var(--gutter);
+    grid-template-columns: var(--label) minmax(0, 1fr) calc(var(--figure) - var(--gutter));
+  }
+  .wide { grid-column: 1 / 3; padding-right: 1.5rem; }
+  .label { color: var(--ink-2); }
+  h1, h2, .big, .step h3, summary .title, .mail { word-spacing: 0.08em; }
+  .fig { text-align: right; font-weight: 600; }
+
+  header.row { align-items: baseline; padding: 1.5rem 0; }
+  header .name { font-weight: 600; text-decoration: none; color: var(--ink); }
+  header nav { display: flex; gap: 1.5rem; }
+  header .fig { font-weight: 400; color: var(--ink-2); }
+  header .fig button { text-decoration: underline; text-underline-offset: 0.2em; padding: 0.4rem 0; }
+
+  .hero { padding: clamp(2rem, 4vw, 3.5rem) 0 2.75rem; align-items: end; }
+  h1 {
+    font-size: clamp(2.5rem, 5.6vw, 4.9rem); line-height: 0.98; letter-spacing: -0.015em;
+    font-weight: 600; font-stretch: 74%; text-wrap: balance;
+  }
+  .hero .lead { margin-top: 1.75rem; max-width: 36rem; font-size: 1.1875rem; color: var(--ink-2); text-wrap: pretty; }
+  .hero .go { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; align-items: center; }
+  .btn { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; padding: 0.7rem 1.25rem; font-weight: 600; }
+  .btn:hover { background: var(--link); }
+  .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  .portrait p { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--ink-2); }
+
+  .line { border-top: 1px solid var(--rule); padding: 0.85rem 0; align-items: baseline; }
+  .proof .line:last-child { border-bottom: 1px solid var(--rule); }
+  .big { font-size: 1.625rem; font-stretch: 78%; line-height: 1.2; }
+
+  section { padding-top: clamp(4.5rem, 10vw, 8rem); }
+  h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.05; font-weight: 600; font-stretch: 78%; letter-spacing: -0.01em; text-wrap: balance; }
+  .intro { margin-top: 0.9rem; max-width: 38rem; color: var(--ink-2); }
+  .head { padding-bottom: 2.25rem; }
+
+  /* Signature: the figure column stays put while the entry is worked, then balances. */
+  .entry { align-items: start; }
+  .steps { grid-column: 1 / 3; }
+  .step {
+    display: grid; grid-template-columns: var(--label) minmax(0, 1fr); column-gap: var(--gutter);
+    border-top: 1px solid var(--rule); padding: 1.75rem 1.5rem 4.5rem 0;
+  }
+  .step .label { transition: color 0.2s; }
+  .step.on .label { color: var(--margin); font-weight: 600; }
+  .step h3 { font-size: 1.375rem; line-height: 1.25; font-weight: 600; font-stretch: 88%; }
+  .step p { margin-top: 0.5rem; max-width: 34rem; color: var(--ink-2); }
+  .step pre {
+    margin: 1rem 0 0; padding: 0.9rem 1rem; background: var(--mark); overflow-x: auto;
+    font: 400 0.875rem/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; max-width: 40rem;
+  }
+  .step pre del { text-decoration: none; color: var(--margin); }
+  .step pre ins { text-decoration: none; font-weight: 700; }
+  .checks { margin-top: 1rem; max-width: 34rem; }
+  .checks li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; border-top: 1px solid var(--rule); }
+  .checks b { font-weight: 600; }
+
+  .recon { position: sticky; top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+  .recon dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.45rem 0; }
+  .recon dt { color: var(--ink-2); }
+  .recon dd { font-size: 1.375rem; font-weight: 600; font-stretch: 82%; }
+  .recon .diff { border-top: 1px solid var(--ink); margin-top: 0.35rem; padding-top: 0.7rem; }
+  .recon .diff dt { color: var(--ink); font-weight: 600; }
+  .recon .diff dd { font-size: 3.25rem; line-height: 1; color: var(--margin); transition: color 0.25s; }
+  .balance { height: 6px; border: solid var(--ink); border-width: 2px 0; transform: scaleX(0); transform-origin: right; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .recon.done .balance { transform: scaleX(1); }
+  .recon.done .diff dd { color: var(--ink); }
+  .recon .state { margin-top: 1rem; min-height: 3.2em; color: var(--ink-2); font-size: 0.9375rem; }
+  .recon .listen { margin-top: 0.75rem; color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; padding: 0.4rem 0; text-align: left; }
+
+  details { border-top: 1px solid var(--rule); }
+  .work > details:last-of-type { border-bottom: 1px solid var(--rule); }
+  summary { cursor: pointer; padding: 1.15rem 0; align-items: baseline; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary .what { padding-right: 1.5rem; }
+  summary .title { display: block; font-size: 1.375rem; font-weight: 600; font-stretch: 88%; line-height: 1.25; }
+  summary .title::after { content: '+'; margin-left: 0.5rem; color: var(--link); font-weight: 400; }
+  details[open] summary .title::after { content: '\2212'; }
+  summary:hover .title { color: var(--link); }
+  .more { padding: 0 0 1.75rem; }
+  .more > div { grid-column: 2; padding-right: 1.5rem; }
+  .more p { max-width: 36rem; }
+  .more .meta { margin-top: 0.6rem; color: var(--ink-2); font-size: 0.9375rem; }
+  .more a { display: inline-block; margin-top: 0.8rem; }
+  .after { padding-top: 1.25rem; }
+  .after a { grid-column: 2; }
+
+  .writing h3 { font-size: 1.0625rem; font-weight: 600; padding: 0 0 0.75rem; }
+  .writing .group + .group { margin-top: 2.75rem; }
+  .writing .line a { color: var(--ink); text-decoration: none; font-weight: 500; padding-right: 1.5rem; }
+  .writing .line:hover a { color: var(--link); text-decoration: underline; }
+  .writing .fig { font-weight: 400; color: var(--ink-2); }
+
+  .contact { padding-bottom: 5rem; }
+  .contact .mail { display: inline-block; margin-top: 1.5rem; font-size: clamp(1.7rem, 4.2vw, 3.4rem); font-weight: 600; font-stretch: 78%; line-height: 1.1; }
+  .contact .also { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; align-items: baseline; }
+  .contact .also button { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; padding: 0.4rem 0; }
+  .contact .side { align-self: end; text-align: right; color: var(--ink-2); }
+  footer.row { border-top: 1px solid var(--rule); padding: 1.25rem 0 2rem; color: var(--ink-2); font-size: 0.9375rem; }
+
+  @media (max-width: 60rem) {
+    :root { --label: 7.5rem; --figure: 14rem; --gutter: 1.25rem; }
+    .recon .diff dd { font-size: 2.5rem; }
+  }
+  /* Phone: one column. The margin rule moves to the left edge and figures sit under their entry. */
+  @media (max-width: 46rem) {
+    .sheet { padding: 0 1.25rem 0 1.75rem; }
+    .sheet::before { right: auto; left: 0.75rem; }
+    .row, .step { grid-template-columns: minmax(0, 1fr); }
+    .wide, .steps, .more > div, .after a { grid-column: 1; padding-right: 0; }
+    .fig { text-align: left; }
+    header.row { grid-template-columns: 1fr auto; row-gap: 0.75rem; }
+    header nav { grid-row: 2; grid-column: 1 / 3; gap: 1.25rem; }
+    header nav a { padding: 0.4rem 0; }
+    .hero { padding-top: 1.5rem; row-gap: 2rem; }
+    .portrait { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; align-items: end; }
+    .portrait p { margin: 0; }
+    .proof .line { grid-template-columns: minmax(0, 1fr) auto; }
+    .proof .line .label { grid-column: 1 / 3; }
+    .proof .big { font-size: 1.25rem; text-align: right; }
+    .step pre { white-space: pre-wrap; font-size: 0.8125rem; }
+    .step { padding: 1.25rem 0 1.75rem; row-gap: 0.25rem; }
+    .step.on .label { color: var(--ink-2); font-weight: 400; }
+    .recon { position: static; }
+    summary { row-gap: 0.3rem; }
+    summary .fig { font-size: 1.25rem; }
+    .writing .line { row-gap: 0.15rem; }
+    .writing .fig { display: none; }
+    .contact .side { text-align: left; margin-top: 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="row">
+    <a class="name" href="#top">Vimal Govind</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a><a href="#writing">Writing</a><a href="#cv">CV</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="fig"><button type="button" id="theme">Dark copy</button></div>
+  </header>
+
+  <main id="top">
+    <div class="row hero">
+      <div class="wide">
+        <h1>I keep payroll, accounts and stock correct while the system underneath is replaced.</h1>
+        <p class="lead">Enterprise software engineer in Manama, Bahrain. I've been building and running ERP systems on .NET and SQL Server since 2008.</p>
+        <div class="go"><a class="btn" href="#contact">Email me</a><a href="#work">See the work</a></div>
+      </div>
+      <div class="portrait">
+        <img src="https://avatars.githubusercontent.com/u/72629651?v=4" alt="Vimal Govind" width="460" height="460">
+        <p>Available for backend and modernization work</p>
+      </div>
+    </div>
+
+    <div class="proof">
+      <div class="row line"><span class="label">Payroll</span><span>Time to process a payroll run</span><span class="fig big">50% faster</span></div>
+      <div class="row line"><span class="label">Releases</span><span>Release cycle after automated deployment</span><span class="fig big">75% shorter</span></div>
+      <div class="row line"><span class="label">Operations</span><span>Critical downtime after monitoring and incident practice</span><span class="fig big">90% lower</span></div>
+    </div>
+
+    <section id="entry" aria-labelledby="entry-h">
+      <div class="row head">
+        <div class="wide">
+          <h2 id="entry-h">How I close a ten-fils difference</h2>
+          <p class="intro">A payroll total and its payslips disagree by 0.01 BHD. This is how I work it, with a coding agent doing part of the job. The scenario and data are made up.</p>
+        </div>
+      </div>
+      <div class="row entry">
+        <ol class="steps">
+          <li class="step" data-s="1"><span class="label">1. Ticket</span><div>
+            <h3>A number that doesn't add up</h3>
+            <p>The draft summary shows 9,875.24 BHD. The payslip lines add up to 9,875.25. I confirm the scope before touching any code: draft calculation only.</p></div></li>
+          <li class="step" data-s="2"><span class="label">2. Investigate</span><div>
+            <h3>Two rounding paths</h3>
+            <p>Lines are rounded and then added. The summary is added and then rounded. The confirmed rule is to sum the rounded lines.</p>
+            <pre>SELECT SUM(RoundedLineAmount) AS LineTotal,
+  ROUND(SUM(RawAmount), 2) AS SummaryTotal
+FROM DemoDraftPayrollLines;</pre></div></li>
+          <li class="step" data-s="3"><span class="label">3. Fix</span><div>
+            <h3>A precise task for the agent</h3>
+            <p>Use the confirmed rule for draft totals, leave posted payroll alone, add a regression check, and propose the patch for review.</p>
+            <pre><del>- total = Round(lines.Sum(x => x.RawAmount));</del>
+<ins>+ total = lines.Sum(x => x.RoundedLineAmount);</ins></pre></div></li>
+          <li class="step" data-s="4"><span class="label">4. Verify</span><div>
+            <h3>Prove it before it ships</h3>
+            <ul class="checks">
+              <li>Draft total matches rounded lines <b>Pass</b></li>
+              <li>Half-unit rounding boundary <b>Pass</b></li>
+              <li>Negative adjustment line <b>Pass</b></li>
+              <li>Posted payroll unchanged <b>Pass</b></li>
+            </ul>
+            <p>I review the change myself before release.</p></div></li>
+          <li class="step" data-s="5"><span class="label">5. Close</span><div>
+            <h3>Tell the person who asked</h3>
+            <p>I explain the correction, record the release and close the ticket.</p></div></li>
+        </ol>
+        <aside class="recon done" id="recon" aria-label="Reconciliation">
+          <dl>
+            <div><dt>Payslip lines</dt><dd>9,875.25</dd></div>
+            <div><dt>Draft summary</dt><dd id="sum">9,875.25</dd></div>
+            <div class="diff"><dt>Difference</dt><dd id="diff">0.00</dd></div>
+          </dl>
+          <div class="balance" aria-hidden="true"></div>
+          <p class="state" id="state">Balanced. Ticket closed.</p>
+          <button type="button" class="listen" id="listen">Listen (51 seconds)</button>
+          <audio id="audio" src="../public/audio/erp-issue-narration.mp3" preload="none"></audio>
+        </aside>
+      </div>
+    </section>
+
+    <section id="work" class="work" aria-labelledby="work-h">
+      <div class="row head"><div class="wide">
+        <h2 id="work-h">Systems I've built and run</h2>
+        <p class="intro">These are private company systems, so there are no screenshots. Open a row for my part in it.</p>
+      </div></div>
+
+      <details open><summary class="row"><span class="label">Payroll</span><span class="what"><span class="title">Enterprise payroll system</span></span><span class="fig big">50% faster</span></summary>
+        <div class="row more"><div><p>A formula-based salary engine for several companies, covering allowances, deductions and statutory rules.</p><p class="meta">Backend engineering and domain design. ASP.NET Core, SQL Server, Entity Framework.</p><a href="#work">Read the case study</a></div></div></details>
+      <details><summary class="row"><span class="label">Modernization</span><span class="what"><span class="title">Legacy ERP to .NET Core</span></span><span class="fig big">60% faster</span></summary>
+        <div class="row more"><div><p>Moved monolithic ERP applications to .NET Core with Clean Architecture, containers and cloud deployment.</p><p class="meta">Technical leadership and architecture. ASP.NET Core, EF Core, Docker, Azure.</p><a href="#work">Read the case study</a></div></div></details>
+      <details><summary class="row"><span class="label">Finance</span><span class="what"><span class="title">Integrated accounting system</span></span><span class="fig big">Real-time ledger</span></summary>
+        <div class="row more"><div><p>A multi-company general ledger with inter-company reconciliation, period-end closing and audit trails.</p><p class="meta">Architecture and backend engineering. ASP.NET Core, SQL Server, Angular.</p></div></div></details>
+      <details><summary class="row"><span class="label">Operations</span><span class="what"><span class="title">Inventory management platform</span></span><span class="fig big">Live stock</span></summary>
+        <div class="row more"><div><p>Stock tracking across several warehouses, with safety-stock calculations and automated reordering.</p><p class="meta">Backend engineering and data design. ASP.NET Core, SQL Server.</p></div></div></details>
+      <details><summary class="row"><span class="label">Applied AI</span><span class="what"><span class="title">ERP workflow assistant</span></span><span class="fig big">Human-reviewed</span></summary>
+        <div class="row more"><div><p>An assistant design that looks up balances, explains payroll exceptions and drafts approvals. A person reviews every sensitive action.</p><p class="meta">Solution architecture and workflow design. Semantic Kernel, Azure OpenAI, .NET.</p><a href="#work">Read the case study</a></div></div></details>
+      <div class="row after"><a href="#work">All nine systems</a></div>
+    </section>
+
+    <section id="writing" class="writing" aria-labelledby="writing-h">
+      <div class="row head"><div class="wide">
+        <h2 id="writing-h">Notes from the work</h2>
+      </div></div>
+      <div class="group">
+        <h3>ERP and .NET</h3>
+        <div class="row line"><span class="label">11 Dec 2026</span><a href="#writing">.NET 11 Is Here: C# 15, ASP.NET Core, and EF Core Changes Worth Testing</a><span class="fig">.NET</span></div>
+        <div class="row line"><span class="label">21 Aug 2026</span><a href="#writing">Retries and Idempotency: Protecting Business Operations</a><span class="fig">Architecture</span></div>
+        <div class="row line"><span class="label">26 Jun 2026</span><a href="#writing">Reliable ERP Events: Where the Transactional Outbox Fits</a><span class="fig">Architecture</span></div>
+      </div>
+      <div class="group">
+        <h3>AI agents in business software</h3>
+        <div class="row line"><span class="label">11 Dec 2026</span><a href="#writing">Turn ERP Agent Traces Into Regression Tests</a><span class="fig">Production</span></div>
+        <div class="row line"><span class="label">14 Nov 2026</span><a href="#writing">When an AI Agent Makes the Wrong Change: Designing Recovery for ERP Systems</a><span class="fig">Production</span></div>
+        <div class="row line"><span class="label">14 Nov 2026</span><a href="#writing">AI Agents Need Their Own Identity: Permissions Beyond API Keys</a><span class="fig">Security</span></div>
+      </div>
+      <div class="row after"><a href="#writing">All 46 articles</a></div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <div class="row">
+        <div class="wide">
+          <h2 id="contact-h">Have an ERP that needs replacing or rescuing?</h2>
+          <a class="mail" href="mailto:hey@hellovg.win">hey@hellovg.win</a>
+          <div class="also">
+            <button type="button" id="copy" aria-live="polite">Copy address</button>
+            <a href="https://www.linkedin.com/in/vimalgovind/">LinkedIn</a>
+            <a href="https://github.com/vimalgovind143">GitHub</a>
+            <a href="#contact">Ask the CV assistant</a>
+          </div>
+        </div>
+        <p class="side">Manama, Bahrain<br>GMT+3</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="row" id="cv">
+    <span>2026</span><span>New articles by <a href="#contact">email</a> or <a href="#contact">RSS</a></span><span class="fig" style="font-weight:400"><a href="#cv">Print the CV</a></span>
+  </footer>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  // Reconciliation follows the step being read. Without JS the balanced state shows.
+  const states = {
+    1: ['9,875.24', '0.01', 'Open. Scope confirmed: draft calculation only.'],
+    2: ['9,875.24', '0.01', 'Cause found: totals are rounded at different stages.'],
+    3: ['9,875.24', '0.01', 'Patch proposed. Not applied until it is reviewed.'],
+    4: ['9,875.25', '0.00', 'Balanced. Checks pass and the change is reviewed.'],
+    5: ['9,875.25', '0.00', 'Balanced. Ticket closed.'],
+  };
+  const steps = [...document.querySelectorAll('.step')];
+  const phone = matchMedia('(max-width: 46rem)');
+  let current = 0;
+  function show(n) {
+    if (n === current) return;
+    current = n;
+    const [sum, diff, text] = states[n];
+    $('sum').textContent = sum;
+    $('diff').textContent = diff;
+    $('state').textContent = text;
+    $('recon').classList.toggle('done', n >= 4);
+    steps.forEach((s) => s.classList.toggle('on', +s.dataset.s === n));
+  }
+  function track() {
+    if (phone.matches) return show(5);
+    const line = innerHeight * 0.45;
+    let n = 1;
+    for (const s of steps) if (s.getBoundingClientRect().top < line) n = +s.dataset.s;
+    show(n);
+  }
+  addEventListener('scroll', track, { passive: true });
+  addEventListener('resize', track);
+  track();
+
+  const dark = () => {
+    const t = document.documentElement.dataset.theme;
+    return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  };
+  const label = () => ($('theme').textContent = dark() ? 'Light copy' : 'Dark copy');
+  $('theme').onclick = () => { document.documentElement.dataset.theme = dark() ? 'light' : 'dark'; label(); };
+  label();
+
+  const audio = $('audio'), listen = $('listen'), idle = listen.textContent;
+  listen.onclick = () => (audio.paused ? audio.play().catch(() => (listen.textContent = 'Audio could not be played')) : audio.pause());
+  audio.onplay = () => (listen.textContent = 'Pause');
+  audio.onpause = () => (listen.textContent = idle);
+
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText('hey@hellovg.win'); $('copy').textContent = 'Address copied'; }
+    catch { $('copy').textContent = 'Select the address to copy it'; }
+  };
+</script>
+</body>
+</html>
