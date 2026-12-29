@@ -279,3 +279,46 @@ test('SYNONYMS: STOP_WORDS never appears as a synonym key (would over-expand)', 
     assert.ok(!STOP_WORDS.has(key), `synonym key "${key}" is also a stop word`);
   }
 });
+
+// ─── contacting / hiring the owner ─────────────────────────────
+for (const question of [
+  'How do I contact him?',
+  'How can I contact Vimal?',
+  'How do I reach him?',
+  'How to get in touch with Vimal?',
+  'How do I get in contact with him?',
+  'How do I email him?',
+  'How should I send him a message?',
+  'How do I get his contact details?',
+  'Can I hire Vimal?',
+  'How do I hire him?',
+  'Is he available for hire?',
+]) {
+  test(`owner contact: allowed and retrieves contact + FAQ: ${question}`, () => {
+    assert.equal(classifyQuestion(question), 'in-scope');
+    const sections = findRelevantCvKnowledge(question, CV_KNOWLEDGE).map((e) => e.section);
+    assert.deepEqual(sections.slice(0, 2), ['contact', 'faq']);
+  });
+}
+
+for (const [question, expected] of [
+  ['How do I write a SQL query?', 'out-of-scope'],
+  ['How do I contact Microsoft support?', 'out-of-scope'],
+  ['How do I hire a plumber?', 'out-of-scope'],
+  ['How do I contact Vimal\u2019s bank?', 'out-of-scope'],
+  ['How do I contact him? And how do I write a SQL query?', 'out-of-scope'],
+  ['Can I hire a plumber?', 'sensitive'],
+  ['Can I hire him on a contract?', 'sensitive'],
+  ['How do I contact him about salary?', 'sensitive'],
+  ['Can I hire Vimal if he needs a visa?', 'sensitive'],
+  ['What is his hourly rate if I hire him?', 'sensitive'],
+]) {
+  test(`owner contact: still refused (${expected}): ${question}`, () => {
+    assert.equal(classifyQuestion(question), expected);
+    assert.deepEqual(findRelevantCvKnowledge(question, CV_KNOWLEDGE), []);
+  });
+}
+
+test('owner contact: retrieval respects the limit argument', () => {
+  assert.equal(findRelevantCvKnowledge('Can I hire Vimal?', CV_KNOWLEDGE, 1).length, 1);
+});

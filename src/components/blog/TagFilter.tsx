@@ -29,7 +29,7 @@ export function TagFilter({ tags, activeTag, onTagChange }: TagFilterProps) {
         onClick={() => onTagChange(null)}
         className={`min-h-11 rounded-md px-3 py-2 font-mono text-sm transition-all duration-200 ${
           activeTag === null
-            ? 'bg-neon-green font-semibold text-[#0b1118]'
+            ? 'bg-neon-green font-semibold text-on-neon'
             : 'bg-card/75 text-muted-foreground hover:border-neon-green/50 hover:text-foreground'
         } border-border/80 border`}
       >
@@ -43,7 +43,7 @@ export function TagFilter({ tags, activeTag, onTagChange }: TagFilterProps) {
           onClick={() => onTagChange(tag)}
           className={`min-h-11 rounded-md px-3 py-2 font-mono text-sm transition-all duration-200 ${
             activeTag === tag
-              ? 'bg-neon-blue font-semibold text-[#0b1118]'
+              ? 'bg-neon-blue font-semibold text-on-neon'
               : 'bg-card/75 text-muted-foreground hover:border-neon-blue/50 hover:text-foreground'
           } border-border/80 border`}
         >

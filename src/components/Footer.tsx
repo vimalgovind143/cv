@@ -124,7 +124,7 @@ export function Footer() {
             © {new Date().getFullYear()} {RESUME_DATA.name}. Built with Next.js &amp; Cloudflare
             Pages.
           </p>
-          <p className="text-muted-foreground/80 text-[11px]">
+          <p className="text-muted-foreground text-[11px]">
             Press{' '}
             <kbd className="border-border bg-muted text-muted-foreground rounded border px-1 py-0.5 text-[10px]">
               {isMac ? '⌘' : 'Ctrl'}J

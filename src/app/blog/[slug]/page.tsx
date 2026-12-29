@@ -1,4 +1,4 @@
-import { getAllPostSlugs, getPostBySlug, getRelatedPosts } from '@/lib/blog';
+import { getAllPosts, getAllPostSlugs, getPostBySlug, getRelatedPosts } from '@/lib/blog';
 import { generateBlogPostStructuredData } from '@/lib/structured-data';
 import { MarkdownRenderer } from '@/components/blog/MarkdownRenderer';
 import { TerminalWindow } from '@/components/TerminalWindow';
@@ -56,10 +56,11 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
     notFound();
   }
 
-  const allPosts = getAllPostSlugs();
-  const currentIndex = allPosts.indexOf(slug);
-  const prevPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
-  const nextPost = currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
+  // Newest first: "Previous" is the older neighbour, "Next" the newer one.
+  const allPosts = getAllPosts();
+  const currentIndex = allPosts.findIndex((p) => p.slug === slug);
+  const prevPost = allPosts[currentIndex + 1]?.slug ?? null;
+  const nextPost = currentIndex > 0 ? allPosts[currentIndex - 1].slug : null;
   const relatedPosts = getRelatedPosts(slug, post.tags, 3);
 
   const jsonLd = generateBlogPostStructuredData({
@@ -94,7 +95,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
           <p>
             <span className="text-neon-blue">title</span>
             <span className="text-muted-foreground">: </span>
-            <span className="text-yellow-300">&quot;{post.title}&quot;</span>
+            <span className="text-neon-yellow">&quot;{post.title}&quot;</span>
           </p>
           <p>
             <span className="text-neon-blue">date</span>
@@ -111,7 +112,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
             <span className="text-muted-foreground">: [</span>
             {post.tags.map((tag, i) => (
               <span key={tag}>
-                <span className="text-yellow-300">&quot;{tag}&quot;</span>
+                <span className="text-neon-yellow">&quot;{tag}&quot;</span>
                 {i < post.tags.length - 1 && <span className="text-muted-foreground">, </span>}
               </span>
             ))}

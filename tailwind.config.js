@@ -31,8 +31,19 @@ module.exports = {
         foreground: 'hsl(var(--foreground))',
         'terminal-bg': '#0f1411',
         'code-text': '#e6eee9',
-        'neon-green': '#5ee787',
-        'neon-blue': '#66d9ef',
+        // Fixed light-on-dark colours for surfaces that are dark in every theme.
+        'code-green': '#5ee787',
+        'code-blue': '#66d9ef',
+        'code-yellow': '#ffd866',
+        'code-orange': '#ffab70',
+        'code-purple': '#c3a6ff',
+        'code-red': '#ff9b9b',
+        'code-comment': '#8b9d93',
+        // Theme-aware accents, defined per theme in globals.css.
+        'neon-green': 'var(--neon-green)',
+        'neon-blue': 'var(--neon-blue)',
+        'neon-yellow': 'var(--neon-yellow)',
+        'on-neon': 'var(--on-neon)',
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',

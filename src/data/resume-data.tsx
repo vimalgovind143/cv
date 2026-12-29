@@ -10,7 +10,7 @@ export const RESUME_DATA: ResumeData = {
   about:
     'Enterprise software engineer specializing in reliable ERP systems, .NET modernization, SQL Server, and professional agentic development.',
   summary:
-    'Enterprise software engineer with 16+ years of experience across ERP delivery, modernization, and production operations. I design maintainable .NET and SQL Server systems, improve reliability and release workflows, and practice agentic development professionally, directing AI tools to generate code while owning architecture, review, testing, and delivery. My toolkit includes Codex, Claude Code, Grok, Semantic Kernel, and MCP (Model Context Protocol).',
+    'Enterprise software engineer with 18+ years of experience across ERP delivery, modernization, and production operations. I design maintainable .NET and SQL Server systems, improve reliability and release workflows, and practice agentic development professionally, directing AI tools to generate code while owning architecture, review, testing, and delivery. My toolkit includes Codex, Claude Code, Grok, Semantic Kernel, and MCP (Model Context Protocol).',
   avatarUrl: 'https://avatars.githubusercontent.com/u/72629651?v=4',
   personalWebsiteUrl: 'https://cv.hellovg.win',
   contact: {

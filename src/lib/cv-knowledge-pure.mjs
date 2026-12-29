@@ -96,14 +96,46 @@ export const SENSITIVE_PATTERNS = [
   /\b(age|how old|years old|family|religion|nationality|gender|marital|marry|health|illness|disability|ethnicity|race)\b/i,
 ];
 
+// Questions about contacting or hiring the owner are answerable from the
+// Contact / FAQ entries, even though they use "how do I" or "hire". The target
+// must be the owner, so "contact Microsoft support" or "hire a plumber" do not
+// match.
+const OWNER = String.raw`(?:him|you|vimal(?:\s+govind)?(?:\s+markkasseri)?)(?!\w|['\u2019]s)`;
+const OWNERS = String.raw`(?:his|your|vimal['\u2019]s)`;
+const CONTACT_PHRASE = [
+  String.raw`(?:contact(?:ing)?|reach(?:ing)?(?:\s+out\s+to)?|(?:e-?)?mail(?:ing)?|messag(?:e|ing)|hir(?:e|ing)|get(?:ting)?\s+in\s+(?:touch|contact)\s+with|(?:send|write|drop)(?:ing)?)\s+${OWNER}`,
+  String.raw`(?:send|write|drop)(?:ing)?\s+(?:an?\s+)?(?:e-?mail|message|note)\s+to\s+${OWNER}`,
+  String.raw`(?:get|find)\s+${OWNERS}\s+(?:e-?mail|contact|linkedin|phone|telephone)`,
+  String.raw`(?:he|vimal|you)\s+(?:available|open)\s+(?:for|to)\s+(?:hire|hiring|being\s+hired)`,
+].join('|');
+// The "how do I" lead-in is only stripped when it introduces a contact phrase,
+// so a second, unrelated "how do I ..." in the same question is still refused.
+const OWNER_CONTACT_PATTERN = new RegExp(
+  String.raw`(?:\bhow\s+(?:do|can|should|would)\s+(?:i|we|one)\s+(?:(?:best|actually|go\s+about)\s+)?|\bhow\s+to\s+)?\b(?:${CONTACT_PHRASE})`,
+  'gi',
+);
+
+export function isOwnerContactQuestion(question) {
+  if (!question) return false;
+  return question.search(OWNER_CONTACT_PATTERN) !== -1;
+}
+
+// Blank out the contact phrase so the remaining words are still screened
+// (salary, visa, contract, tutorials, ...).
+function withoutOwnerContact(question) {
+  return question.replace(OWNER_CONTACT_PATTERN, ' contact ');
+}
+
 export function isClearlyOutsideCvScope(question) {
   if (!question) return false;
-  return OUT_OF_SCOPE_PATTERNS.some((pattern) => pattern.test(question));
+  const rest = withoutOwnerContact(question);
+  return OUT_OF_SCOPE_PATTERNS.some((pattern) => pattern.test(rest));
 }
 
 export function isSensitiveCvQuestion(question) {
   if (!question) return false;
-  return SENSITIVE_PATTERNS.some((pattern) => pattern.test(question));
+  const rest = withoutOwnerContact(question);
+  return SENSITIVE_PATTERNS.some((pattern) => pattern.test(rest));
 }
 
 // Combined classifier for chat handler use.
@@ -258,10 +290,18 @@ export function findRelevantCvKnowledge(question, knowledge, limit = 5) {
     }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
     .map(({ entry }) => entry);
 
-  return scored;
+  if (!isOwnerContactQuestion(question)) {
+    return scored.slice(0, limit);
+  }
+
+  // Keyword scoring can miss these (e.g. "hire" vs "hiring"), so always lead
+  // with the contact details and the recruiter FAQ on availability.
+  const contact = ['contact', 'faq'].flatMap((section) =>
+    (knowledge ?? []).filter((entry) => entry.section === section),
+  );
+  return [...new Set([...contact, ...scored])].slice(0, limit);
 }
 
 // Post-generation grounding check. Returns true if the answer is plausibly

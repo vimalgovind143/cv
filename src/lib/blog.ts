@@ -1,9 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import { remark } from 'remark';
-import html from 'remark-html';
-import highlight from 'rehype-highlight';
+import { renderMarkdown } from './markdown';
 
 const postsDirectory = path.join(process.cwd(), 'src/content/blog');
 
@@ -36,7 +34,7 @@ function demoteH1(html: string): string {
 }
 
 /**
- * Get all posts metadata sorted by date (newest first)
+ * Get all posts metadata sorted by date (newest first), then by slug
  */
 export function getAllPosts(): PostMeta[] {
   const fileNames = fs.readdirSync(postsDirectory);
@@ -60,11 +58,10 @@ export function getAllPosts(): PostMeta[] {
     });
   
   return posts.sort((a, b) => {
-    if (a.date < b.date) {
-      return 1;
-    } else {
-      return -1;
+    if (a.date !== b.date) {
+      return a.date < b.date ? 1 : -1;
     }
+    return a.slug.localeCompare(b.slug);
   });
 }
 
@@ -77,12 +74,7 @@ export async function getPostBySlug(slug: string): Promise<Post> {
   const matterResult = matter(fileContents);
   
   // Convert markdown to HTML with syntax highlighting
-  const processedContent = await remark()
-    .use(html, { allowDangerousHtml: true })
-    .use(highlight)
-    .process(matterResult.content);
-  
-  const contentHtml = demoteH1(processedContent.toString());
+  const contentHtml = demoteH1(await renderMarkdown(matterResult.content));
   
   return {
     slug,

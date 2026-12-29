@@ -31,12 +31,12 @@ export const CV_KNOWLEDGE = [
     title: 'Profile',
     section: 'profile',
     content:
-      'Vimal Govind Markkasseri is an enterprise software engineer based in Manama, Bahrain (GMT+3). He has 16+ years of experience across ERP delivery, modernization, and production operations, spanning .NET Core, ASP.NET, SQL Server, modern web technologies (React, Angular, TypeScript), cloud infrastructure (Azure, Docker, Kubernetes), and applied AI with Semantic Kernel and Azure OpenAI. He practices agentic development professionally, directing AI tools to generate code while owning architecture, review, testing, and delivery. His toolkit includes Codex, Claude Code, Grok, Semantic Kernel, and MCP (Model Context Protocol). He focuses on clarity, reliability, and long-term maintainability.',
+      'Vimal Govind Markkasseri is an enterprise software engineer based in Manama, Bahrain (GMT+3). He has 18+ years of experience across ERP delivery, modernization, and production operations, spanning .NET Core, ASP.NET, SQL Server, modern web technologies (React, Angular, TypeScript), cloud infrastructure (Azure, Docker, Kubernetes), and applied AI with Semantic Kernel and Azure OpenAI. He practices agentic development professionally, directing AI tools to generate code while owning architecture, review, testing, and delivery. His toolkit includes Codex, Claude Code, Grok, Semantic Kernel, and MCP (Model Context Protocol). He focuses on clarity, reliability, and long-term maintainability.',
     url: '/',
     tags: ['profile', 'summary', 'senior', 'full stack', 'bahrain', 'manama', 'gmt+3', 'erp', '.net', 'sql server'],
     priority: 5,
     audience: ['recruiter', 'technical', 'general'],
-    facts: ['16+ years experience', 'Based in Manama, Bahrain', 'Timezone GMT+3'],
+    facts: ['18+ years experience', 'Based in Manama, Bahrain', 'Timezone GMT+3'],
   },
   {
     title: 'Contact',
@@ -109,7 +109,7 @@ export const CV_KNOWLEDGE = [
     title: 'Achievements and Quantified Outcomes',
     section: 'achievements',
     content:
-      "Quantified outcomes from Vimal's CV: led migration of legacy systems to modern cloud infrastructure with zero downtime and automated deployment pipelines that reduced release cycles by 75%. Proactive monitoring and incident management protocols reduced critical system downtime by 90%. Automated payroll cycles reduced processing time by 50% while maintaining 100% compliance with local labor laws and tax regulations. System modernization achieved 60% performance improvement and 75% reduction in deployment time. Across his career he has delivered 30+ enterprise projects across ERP domains and 16+ years of engineering experience.",
+      "Quantified outcomes from Vimal's CV: led migration of legacy systems to modern cloud infrastructure with zero downtime and automated deployment pipelines that reduced release cycles by 75%. Proactive monitoring and incident management protocols reduced critical system downtime by 90%. Automated payroll cycles reduced processing time by 50% while maintaining 100% compliance with local labor laws and tax regulations. System modernization achieved 60% performance improvement and 75% reduction in deployment time. Across his career he has delivered 30+ enterprise projects across ERP domains and 18+ years of engineering experience.",
     url: '/about',
     tags: ['achievements', 'metrics', 'numbers', 'quantified', 'results', '75%', '90%', '50%', '60%', '100% compliance'],
     priority: 5,
@@ -121,7 +121,7 @@ export const CV_KNOWLEDGE = [
       '100% compliance with local labor laws and tax regulations',
       '60% performance improvement from system modernization',
       '75% reduction in deployment time',
-      '16+ years engineering experience',
+      '18+ years engineering experience',
       '30+ projects shipped across ERP domains',
     ],
   },

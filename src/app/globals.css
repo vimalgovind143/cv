@@ -12,16 +12,16 @@
     --popover: 0 0% 100%;
     --popover-foreground: 216 24% 12%;
 
-    --primary: 146 52% 35%;
+    --primary: 146 55% 28%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 194 70% 42%;
+    --secondary: 194 75% 30%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 210 20% 93%;
     --muted-foreground: 215 12% 43%;
 
-    --accent: 146 52% 35%;
+    --accent: 146 55% 28%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
@@ -29,9 +29,14 @@
 
     --border: 214 18% 84%;
     --input: 214 18% 84%;
-    --ring: 146 52% 35%;
+    --ring: 146 55% 28%;
 
     --radius: 0.5rem;
+
+    --neon-green: #146a37;
+    --neon-blue: #0b6175;
+    --neon-yellow: #785200;
+    --on-neon: #ffffff;
   }
 
   .dark {
@@ -62,6 +67,11 @@
     --border: 216 16% 22%;
     --input: 216 16% 22%;
     --ring: 143 73% 64%;
+
+    --neon-green: #5ee787;
+    --neon-blue: #66d9ef;
+    --neon-yellow: oklch(90.5% 0.182 98.111);
+    --on-neon: #0b1118;
   }
 }
 
@@ -85,6 +95,10 @@ html[data-site-theme='eighties'] {
   --input: 158 27% 48%;
   --ring: 157 73% 24%;
   --radius: 0.125rem;
+  --neon-green: #0f5f36;
+  --neon-blue: #0a596b;
+  --neon-yellow: #6d4a00;
+  --on-neon: #ffffff;
 }
 
 html.dark[data-site-theme='eighties'] {
@@ -106,6 +120,10 @@ html.dark[data-site-theme='eighties'] {
   --input: 151 48% 27%;
   --ring: 142 86% 60%;
   --radius: 0.125rem;
+  --neon-green: #5ee787;
+  --neon-blue: #66d9ef;
+  --neon-yellow: oklch(90.5% 0.182 98.111);
+  --on-neon: #0b1118;
 }
 
 html[data-site-theme='eighties'] body {
@@ -302,6 +320,32 @@ html[data-site-theme='eighties'] ::selection {
     --muted-foreground: 215 12% 34%;
     --border: 214 18% 76%;
     --primary: 146 52% 28%;
+    --primary-foreground: 0 0% 100%;
+    --neon-green: #146a37;
+    --neon-blue: #0b6175;
+    --neon-yellow: #785200;
+    --on-neon: #ffffff;
+  }
+
+  html[data-site-theme='eighties'] .eighties-statusline {
+    display: none !important;
+  }
+
+  .prose pre,
+  .prose pre *,
+  .hljs,
+  .hljs * {
+    background: white !important;
+    color: #111827 !important;
+  }
+
+  .prose pre {
+    overflow: visible;
+    white-space: pre-wrap;
+  }
+
+  .table-scroll {
+    overflow: visible;
   }
 
   html,
@@ -392,6 +436,19 @@ html[data-site-theme='eighties'] ::selection {
   @apply mb-4 ml-6;
 }
 
+.prose ul {
+  @apply list-disc;
+}
+
+.prose ol {
+  @apply list-decimal;
+}
+
+/* Task lists already show a checkbox. */
+.prose .contains-task-list {
+  @apply list-none;
+}
+
 .prose li {
   @apply mb-2;
 }
@@ -409,7 +466,20 @@ html[data-site-theme='eighties'] ::selection {
 }
 
 .prose table {
-  @apply mb-4 w-full;
+  @apply mb-4 w-full border-collapse;
+}
+
+.table-scroll {
+  @apply my-4 max-w-full overflow-x-auto;
+}
+
+.table-scroll:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.table-scroll table {
+  @apply my-0;
 }
 
 .prose th,
@@ -421,6 +491,11 @@ html[data-site-theme='eighties'] ::selection {
   @apply bg-muted font-semibold;
 }
 
+/* Leave column alignment set by the Markdown source alone. */
+.prose th:not([align]) {
+  @apply text-left;
+}
+
 /* Syntax highlighting overrides for highlight.js */
 .hljs {
   @apply bg-terminal-bg text-code-text;
@@ -428,37 +503,65 @@ html[data-site-theme='eighties'] ::selection {
 
 .hljs-keyword,
 .hljs-selector-tag,
-.hljs-title,
 .hljs-section,
 .hljs-doctag,
 .hljs-name,
 .hljs-strong {
-  @apply text-neon-green;
+  @apply text-code-green;
 }
 
-.hljs-comment {
-  @apply text-muted-foreground italic;
+.hljs-title,
+.hljs-title.function_,
+.hljs-built_in,
+.hljs-attr,
+.hljs-attribute,
+.hljs-property {
+  @apply text-code-blue;
 }
 
 .hljs-string,
-.hljs-title.class_,
-.hljs-class .hljs-title,
-.hljs-title.class_.inherited__ {
-  @apply text-neon-blue;
+.hljs-regexp,
+.hljs-addition {
+  @apply text-code-yellow;
 }
 
 .hljs-number,
 .hljs-literal,
+.hljs-symbol,
+.hljs-bullet,
 .hljs-variable,
-.hljs-template-variable,
-.hljs-tag .hljs-attr {
-  @apply text-neon-green;
+.hljs-template-variable {
+  @apply text-code-orange;
 }
 
-.hljs-function,
-.hljs-title.function_,
-.hljs-attr {
-  @apply text-neon-blue;
+.hljs-type,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-class .hljs-title,
+.hljs-selector-class,
+.hljs-selector-id,
+.hljs-meta {
+  @apply text-code-purple;
+}
+
+.hljs-deletion {
+  @apply text-code-red;
+}
+
+/* Interpolations and signatures inside a coloured parent go back to plain text. */
+.hljs-subst,
+.hljs-params,
+.hljs-function {
+  @apply text-code-text;
+}
+
+.hljs-comment,
+.hljs-quote {
+  @apply text-code-comment italic;
+}
+
+.hljs-emphasis {
+  @apply italic;
 }
 
 /* Custom scrollbar */

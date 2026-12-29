@@ -231,7 +231,7 @@ export default function CvChatAssistant() {
         <span className="relative flex h-5 w-5 items-center justify-center">
           <MessageCircle className="h-5 w-5" aria-hidden="true" />
           <Sparkles
-            className="absolute -top-2 -right-2 h-3.5 w-3.5 text-[#0b1118]"
+            className="absolute -top-2 -right-2 h-3.5 w-3.5 text-primary-foreground"
             aria-hidden="true"
           />
         </span>

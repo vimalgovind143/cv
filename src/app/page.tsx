@@ -47,8 +47,8 @@ export default function HomePage() {
   const posts = getAllPosts();
   const recentPosts = posts.slice(0, 3);
   const stats = [
-    { value: '16+', label: 'years engineering enterprise systems' },
-    { value: '30+', label: 'projects shipped across ERP domains' },
+    { value: '18+', label: 'years engineering enterprise systems' },
+    { value: '30+', label: `projects shipped, ${RESUME_DATA.projects.length} documented here` },
     { value: `${posts.length}`, label: 'technical articles and notes' },
   ];
 
@@ -112,7 +112,7 @@ export default function HomePage() {
           >
             <a
               href={`mailto:${RESUME_DATA.contact.email}`}
-              className="bg-neon-green hover:bg-neon-green/85 inline-flex h-11 items-center gap-2 rounded-lg px-5 font-mono text-sm font-semibold text-[#0b1118] transition-colors"
+              className="bg-neon-green hover:bg-neon-green/85 inline-flex h-11 items-center gap-2 rounded-lg px-5 font-mono text-sm font-semibold text-on-neon transition-colors"
             >
               <Mail className="h-4 w-4" />
               Contact me
@@ -184,17 +184,17 @@ export default function HomePage() {
               <p className="pl-4">
                 <span className="text-neon-blue">&quot;role&quot;</span>
                 <span className="text-muted-foreground">: </span>
-                <span className="text-yellow-300">&quot;Senior Engineer&quot;</span>,
+                <span className="text-neon-yellow">&quot;Enterprise software engineer&quot;</span>,
               </p>
               <p className="pl-4">
                 <span className="text-neon-blue">&quot;systems&quot;</span>
                 <span className="text-muted-foreground">: </span>
-                <span className="text-yellow-300">&quot;ERP, payroll, accounting&quot;</span>,
+                <span className="text-neon-yellow">&quot;ERP, payroll, accounting&quot;</span>,
               </p>
               <p className="pl-4">
                 <span className="text-neon-blue">&quot;strength&quot;</span>
                 <span className="text-muted-foreground">: </span>
-                <span className="text-yellow-300">&quot;reliable modernization&quot;</span>
+                <span className="text-neon-yellow">&quot;reliable modernization&quot;</span>
               </p>
               <p>
                 <span className="text-muted-foreground">{'}'}</span>
@@ -306,7 +306,7 @@ export default function HomePage() {
             </div>
             <a
               href={`mailto:${RESUME_DATA.contact.email}?subject=Subscribe%20to%20your%20newsletter&body=Hey%20Vimal%2C%20please%20add%20me%20to%20your%20mailing%20list!`}
-              className="border-neon-green/60 bg-neon-green/10 text-neon-green hover:bg-neon-green inline-flex shrink-0 items-center gap-2 rounded border px-4 py-2 font-mono text-sm transition-all hover:text-[#0b1118]"
+              className="border-neon-green/60 bg-neon-green/10 text-neon-green hover:bg-neon-green inline-flex shrink-0 items-center gap-2 rounded border px-4 py-2 font-mono text-sm transition-all hover:text-on-neon"
             >
               <Mail className="h-4 w-4" />
               Subscribe via email

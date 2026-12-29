@@ -63,7 +63,7 @@ export default async function Image() {
           >
             {RESUME_DATA.initials}
           </div>
-          <div style={{ color: '#70e38f', fontSize: '24px' }}>hellovg.win</div>
+          <div style={{ color: '#70e38f', fontSize: '24px' }}>cv.hellovg.win</div>
         </div>
         <div
           style={{
