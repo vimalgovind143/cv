@@ -6,10 +6,10 @@ repository. If anything below disagrees with `package.json` or the source tree,
 
 ## Project Overview
 
-A **terminal-styled CV + technical blog** for Vimal Govind Markkasseri, built as a
+A **CV + technical blog** with a ledger-paper design for Vimal Govind Markkasseri, built as a
 statically exported Next.js 16 site and deployed to Cloudflare Pages. All CV
 content lives in a single TypeScript file; blog posts are Markdown files compiled
-with `gray-matter` + `remark` + `rehype-highlight`.
+with `gray-matter` and a `unified` (remark/rehype) pipeline.
 
 ## Commands
 
@@ -50,10 +50,10 @@ docker compose down      # Stop the container
 
 ### Routes (App Router)
 
-- `/` — landing page: hero, stats, featured projects, recent writing, subscribe
+- `/` — landing page: hero, nine project rows, career section, recent writing, contact
 - `/about` — full CV (work history, skills grouped by domain, education, export)
-- `/projects` — full project list
-- `/blog` — Markdown post listing with client-side tag filtering
+- `/projects` — full project list (anchors per domain, e.g. `#payroll`) and the ERP issue demo
+- `/blog` — Markdown post listing with client-side search and tag filtering
 - `/blog/[slug]` — individual post (statically generated from Markdown)
 - `/feed.xml` — RSS feed
 - `/sitemap.ts` — auto-generated sitemap
@@ -67,30 +67,28 @@ src/
 │   ├── feed.xml/, sitemap.ts, opengraph-image.tsx, loading.tsx
 │   ├── layout.tsx             # Root layout: fonts, theme, nav, analytics
 │   ├── page.tsx               # Landing page
-│   └── globals.css            # Tailwind 4 entry + print + theme tokens
+│   ├── globals.css            # Tailwind 4 entry, colour tokens, .prose, print
+│   └── ledger.css             # Ledger layout classes (l-*), home sections
 ├── components/
-│   ├── ui/                    # shadcn/ui primitives (avatar, badge, button,
-│   │                          #   card, command, dialog, drawer, section)
-│   ├── blog/                  # ArticleCard, BlogClient, GitHubRepoCard,
-│   │                          #   MarkdownRenderer, TagFilter
+│   ├── ui/                    # shadcn/ui primitives (command, dialog)
+│   ├── blog/                  # BlogClient, MarkdownRenderer, PostRow, TagFilter
 │   ├── icons/                 # Brand icons (GitHub, LinkedIn, X, IG)
-│   ├── Navigation.tsx         # Top nav + theme toggle
+│   ├── Navigation.tsx, Footer.tsx
+│   ├── ProjectRows.tsx        # Homepage project rows that open in place
+│   ├── CareerSection.tsx      # Homepage career steps + running total column
 │   ├── command-menu.tsx       # Cmd/Ctrl+J palette (cmdk)
-│   ├── print-drawer.tsx       # Print-friendly CV drawer
 │   ├── ResumeExportButton.tsx # Print / save-as-PDF trigger
 │   ├── CopyEmailButton.tsx    # Copy-to-clipboard email
-│   ├── CvChatAssistant.tsx    # Floating CV chatbot (Cloudflare Workers AI)
-│   ├── TerminalWindow.tsx     # Reusable terminal-styled card
-│   ├── BackgroundAnimation.tsx
-│   ├── PointerTechTrail.tsx
-│   ├── ThemeProvider.tsx / ThemeToggle.tsx
-│   └── error-boundary.tsx, section-error-boundary.tsx, section-skeleton.tsx
-├── content/blog/              # 23 Markdown posts (frontmatter: title, date,
+│   ├── CvChatAssistant.tsx, OpenChatButton.tsx  # CV chatbot (Workers AI)
+│   ├── ErpIssueDemo.tsx       # Narrated ERP issue demo (on /projects)
+│   └── ThemeProvider.tsx, ThemeToggle.tsx
+├── content/blog/              # Markdown posts (frontmatter: title, date,
 │                              #   tags, excerpt)
 ├── data/
 │   └── resume-data.tsx        # SINGLE source of truth for all CV content
 ├── lib/
-│   ├── blog.ts                # Markdown loading, reading time, tag filtering
+│   ├── blog.ts                # Post loading, reading time, related posts
+│   ├── markdown.ts            # Markdown → HTML (tables, highlighting)
 │   ├── cv-knowledge.ts        # Typed facade re-exporting the .mjs modules below
 │   ├── cv-knowledge-data.mjs  # CV_KNOWLEDGE array (plain ESM, no TS toolchain)
 │   ├── cv-knowledge-pure.mjs  # Dependency-free retriever: tokenize/stem/
@@ -119,8 +117,9 @@ src/
 - **Theming:** `next-themes` (light/dark, system default, persisted under
   `cv-theme-mode`)
 - **Command palette:** `cmdk` — bound to **Cmd/Ctrl + J** (not K)
-- **Markdown:** `gray-matter` + `remark` + `remark-html` + `rehype-highlight`
-- **Animation:** `framer-motion`, `vaul` (drawer), custom pointer trail
+- **Markdown:** `gray-matter` + `unified`, `remark-gfm`, `remark-rehype`,
+  `rehype-highlight`, `rehype-stringify`
+- **Animation:** CSS only, except `framer-motion` inside `ErpIssueDemo`
 - **Analytics:** `@vercel/analytics` (works fine on Cloudflare Pages)
 - **Deployment:** Cloudflare Pages via `wrangler` (`wrangler.toml` declares an
   `AI` binding used by `CvChatAssistant`)
@@ -131,8 +130,18 @@ src/
 - `src/lib/cv-knowledge-data.mjs` — edit this to change what the chat assistant knows (the typed facade `cv-knowledge.ts` re-exports it)
 - `src/content/blog/*.md` — Markdown blog posts
 - `src/app/layout.tsx` — metadata, fonts, theme, global providers
-- `src/app/globals.css` — Tailwind 4 `@theme` tokens, print styles
+- `src/app/globals.css` — colour tokens (light and `.dark`), article and print styles
+- `src/app/ledger.css` — the ledger layout
 - `biome.json` — config file present but unused; see "Linting notes" above
+
+## Design
+
+One identity, light and dark. A page is a `.sheet`: a red double margin rule
+separates the words from a right-hand figure column. Build rows with `l-row`
+(label | words | figure), `l-wide` (label + words) and `l-main` (words only); on
+phones everything becomes one column and the rule moves to the left edge. Type is
+Archivo with its width axis (`font-stretch`). Avoid cards, shadows, rounded
+corners, chips and scroll animations; content must be visible without JavaScript.
 
 ## Development Notes
 
@@ -187,14 +196,13 @@ with `npm test`.
 
 ### Print / PDF export
 
-`ResumeExportButton` opens `print-drawer.tsx`, which renders a print-friendly
-version of the CV and triggers `window.print()`. The `@media print` block in
-`globals.css` controls page breaks, colours, and margins — test by printing
-after any layout change.
+`ResumeExportButton` on `/about` calls `window.print()`. The `@media print` blocks
+in `globals.css` and `ledger.css` control colours, columns and margins — test by
+printing after any layout change.
 
 ### SEO
 
-- `metadataBase` is `https://hellovg.win`; keep `personalWebsiteUrl` in sync.
+- `metadataBase` is `https://cv.hellovg.win`; keep `personalWebsiteUrl` in sync.
 - `sitemap.ts` and `feed.xml` regenerate from the route + Markdown tree.
 - `opengraph-image.tsx` generates the OG image at build time.
 

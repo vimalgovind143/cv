@@ -8,19 +8,17 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A terminal-inspired developer portfolio featuring a minimalist CV with an
-integrated technical blog. Built for .NET backend engineers who appreciate
-clean, focused design.
+A CV and technical blog laid out like a ledger: words on the left, figures on the
+right, one red margin rule between them.
 
 ## ✨ Features
 
 - 📝 **Single Config File** — update all your resume data in
   [one place](./src/data/resume-data.tsx)
-- 🎨 **Terminal Aesthetic** — dark theme with neon accents and monospaced fonts
-  (JetBrains Mono + Inter), light/dark toggle with `system` default
+- 🎨 **Ledger design** — green ledger paper in light mode, indigo carbon copy in
+  dark mode, set in Archivo
 - 📱 **Fully Responsive** — optimised for mobile, tablet, and desktop
-- 🖨️ **Print / Save as PDF** — dedicated print drawer with page-break-tuned
-  styles in `globals.css`
+- 🖨️ **Print / Save as PDF** — `/about` prints as the CV
 - ⌨️ **Keyboard Navigation** — press `Cmd/Ctrl + J` for the command palette
   (powered by `cmdk`)
 - 🤖 **CV Chat Assistant** — floating chatbot that answers questions about the
@@ -49,8 +47,7 @@ clean, focused design.
 - **Syntax Highlighting**: [`highlight.js`](https://highlightjs.org/) via
   [`rehype-highlight`](https://github.com/rehypejs/rehype-highlight)
 - **Command Palette**: [`cmdk`](https://cmdk.paco.me/)
-- **Animation**: [`framer-motion`](https://www.framer.com/motion/),
-  [`vaul`](https://vaul.emilkowal.ski/) (drawer), custom pointer trail
+- **Animation**: CSS, plus [`framer-motion`](https://www.framer.com/motion/) in the ERP demo
 - **Analytics**: [`@vercel/analytics`](https://vercel.com/analytics) (works on
   Cloudflare Pages)
 - **AI**: Cloudflare Workers AI (`[ai]` binding in `wrangler.toml`)
@@ -118,7 +115,7 @@ npm run deploy       # Build then wrangler pages deploy out
 src/
 ├── app/                          # App Router routes
 │   ├── layout.tsx                # Root layout: fonts, theme, nav, analytics
-│   ├── page.tsx                  # Landing page (hero, stats, projects, posts)
+│   ├── page.tsx                  # Landing page (projects, career, posts)
 │   ├── about/page.tsx            # Full CV (work, skills, education, export)
 │   ├── projects/page.tsx         # Project listing
 │   ├── blog/
@@ -128,28 +125,23 @@ src/
 │   ├── sitemap.ts                # Auto-generated sitemap
 │   ├── opengraph-image.tsx       # OG image generator
 │   ├── loading.tsx               # Loading UI
-│   └── globals.css               # Tailwind 4 entry + print styles + tokens
+│   ├── globals.css               # Tailwind 4 entry, tokens, article + print styles
+│   └── ledger.css                # Ledger layout classes
 ├── components/
-│   ├── ui/                       # shadcn/ui primitives
-│   │                             #   avatar, badge, button, card,
-│   │                             #   command, dialog, drawer, section
-│   ├── blog/                     # ArticleCard, BlogClient, GitHubRepoCard,
-│   │                             #   MarkdownRenderer, TagFilter
-│   ├── icons/                    # GitHubIcon, LinkedInIcon, XIcon, IGIcon
-│   ├── Navigation.tsx            # Top nav + theme toggle
-│   ├── command-menu.tsx          # Cmd/Ctrl+J palette (cmdk)
-│   ├── print-drawer.tsx          # Print-friendly CV drawer
-│   ├── ResumeExportButton.tsx    # Opens print drawer → window.print()
-│   ├── CopyEmailButton.tsx       # Copy-to-clipboard email
-│   ├── CvChatAssistant.tsx       # Floating CV chatbot (Workers AI)
-│   ├── TerminalWindow.tsx        # Reusable terminal-styled card
-│   ├── BackgroundAnimation.tsx
-│   ├── PointerTechTrail.tsx
-│   ├── ThemeProvider.tsx / ThemeToggle.tsx
-│   ├── avatar.tsx
-│   └── error-boundary.tsx, section-error-boundary.tsx, section-skeleton.tsx
+│   ├── ui/                    # shadcn/ui primitives (command, dialog)
+│   ├── blog/                  # BlogClient, MarkdownRenderer, PostRow, TagFilter
+│   ├── icons/                 # Brand icons (GitHub, LinkedIn, X, IG)
+│   ├── Navigation.tsx, Footer.tsx
+│   ├── ProjectRows.tsx        # Homepage project rows that open in place
+│   ├── CareerSection.tsx      # Homepage career steps + running total column
+│   ├── command-menu.tsx       # Cmd/Ctrl+J palette (cmdk)
+│   ├── ResumeExportButton.tsx # Print / save-as-PDF trigger
+│   ├── CopyEmailButton.tsx    # Copy-to-clipboard email
+│   ├── CvChatAssistant.tsx, OpenChatButton.tsx  # CV chatbot (Workers AI)
+│   ├── ErpIssueDemo.tsx       # Narrated ERP issue demo (on /projects)
+│   └── ThemeProvider.tsx, ThemeToggle.tsx
 ├── content/
-│   └── blog/                     # 23 Markdown posts with frontmatter
+│   └── blog/                     # Markdown posts with frontmatter
 ├── data/
 │   └── resume-data.tsx           # ALL CV content (single source of truth)
 ├── lib/
@@ -182,6 +174,7 @@ export const RESUME_DATA = {
   work: [...],
   skills: [...],
   projects: [...],
+  career: [...], // homepage career section
 } as const;
 ```
 
@@ -218,14 +211,9 @@ contact-email CTA — see `CV_AI_QUOTA_MESSAGE` and `CV_OUT_OF_SCOPE_MESSAGE`.
 
 ### Styling
 
-Tailwind 4 with `@theme` tokens in `src/app/globals.css`:
-
-- **Colours**: neon green (`#00FF00`), neon blue (`#00D7FF`), terminal
-  background (`#1e1e1e`)
-- **Fonts**: JetBrains Mono (body/code), Inter (headings) — loaded via
-  `next/font/google`
-- **Print**: `@media print` block tunes page breaks, colours, and margins for
-  the print drawer
+Colour tokens for light and dark live in `src/app/globals.css`; the layout classes
+are in `src/app/ledger.css`. The font is Archivo (with its width axis), loaded via
+`next/font/google`. Code uses the system monospace font.
 
 ## 🚢 Deployment
 
