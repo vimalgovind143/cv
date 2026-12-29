@@ -1,7 +1,8 @@
 'use client';
 
-import { Bot, Loader2, Mail, MessageCircle, Send, Sparkles, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { Loader2, Mail, MessageCircle, Send, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { OPEN_CV_CHAT_EVENT } from '@/components/OpenChatButton';
 import { CV_AI_QUOTA_MESSAGE, CV_ASSISTANT_EMAIL } from '@/lib/cv-knowledge';
 
 type ChatMessage = {
@@ -11,21 +12,22 @@ type ChatMessage = {
 };
 
 const SUGGESTIONS = [
-  'Summarize Vimal ERP experience',
+  'Summarize his ERP experience',
   'Does he know Semantic Kernel?',
   'What AI projects has he worked on?',
-  'Is he suitable for senior .NET?',
+  'How can I contact him?',
 ];
 
 const INITIAL_MESSAGE =
-  'Ask me about Vimal experience, ERP work, .NET background, AI projects, or Semantic Kernel.';
+  "Ask about Vimal's experience, ERP and .NET work, AI projects or how to contact him.";
 
 export default function CvChatAssistant() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const returnFocusRef = useRef<HTMLButtonElement | null>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: 1, role: 'assistant', text: INITIAL_MESSAGE },
@@ -37,6 +39,27 @@ export default function CvChatAssistant() {
     }
   }, [messages, isLoading, isOpen]);
 
+  const closeAssistant = useCallback(() => {
+    setIsOpen(false);
+    requestAnimationFrame(() => {
+      const opener = openerRef.current;
+      (opener?.isConnected ? opener : launcherRef.current)?.focus();
+    });
+  }, []);
+
+  useEffect(() => {
+    const handleOpen = () => {
+      const active = document.activeElement;
+      // Safari does not focus clicked buttons; fall back to the launcher then.
+      openerRef.current = active instanceof HTMLElement && active !== document.body ? active : null;
+      setIsOpen(true);
+      inputRef.current?.focus();
+    };
+
+    window.addEventListener(OPEN_CV_CHAT_EVENT, handleOpen);
+    return () => window.removeEventListener(OPEN_CV_CHAT_EVENT, handleOpen);
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -44,19 +67,13 @@ export default function CvChatAssistant() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setIsOpen(false);
-        requestAnimationFrame(() => returnFocusRef.current?.focus());
+        closeAssistant();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen]);
-
-  const closeAssistant = () => {
-    setIsOpen(false);
-    requestAnimationFrame(() => returnFocusRef.current?.focus());
-  };
+  }, [isOpen, closeAssistant]);
 
   const handleTextareaKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === 'Enter' && !event.shiftKey) {
@@ -113,25 +130,17 @@ export default function CvChatAssistant() {
         <section
           role="dialog"
           aria-labelledby="cv-assistant-title"
-          className="border-border bg-card text-card-foreground flex h-[min(34rem,calc(100vh-2rem))] w-[min(calc(100vw-2rem),24rem)] flex-col overflow-hidden rounded-lg border shadow-2xl shadow-black/15"
+          className="border-input bg-background text-foreground flex h-[min(34rem,calc(100vh-2rem))] w-[min(calc(100vw-2rem),24rem)] flex-col overflow-hidden border"
         >
-          <header className="border-border flex items-center justify-between border-b px-4 py-3">
-            <div className="flex min-w-0 items-center gap-2">
-              <span className="bg-primary text-primary-foreground flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
-                <Bot className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <h2 id="cv-assistant-title" className="truncate text-sm font-semibold">
-                  Ask Vimal
-                </h2>
-                <p className="text-muted-foreground truncate text-xs">CV assistant</p>
-              </div>
-            </div>
+          <header className="border-border flex items-center justify-between border-b py-1 pr-1 pl-4">
+            <h2 id="cv-assistant-title" className="truncate font-semibold">
+              CV assistant
+            </h2>
             <button
               type="button"
               onClick={closeAssistant}
-              className="text-muted-foreground hover:text-foreground flex h-11 w-11 items-center justify-center rounded-md transition-colors"
-              aria-label="Close Ask Vimal"
+              className="text-ink-2 hover:text-foreground flex h-11 w-11 items-center justify-center"
+              aria-label="Close CV assistant"
               title="Close"
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -145,10 +154,8 @@ export default function CvChatAssistant() {
                 className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-lg px-3 py-2 text-sm leading-relaxed ${
-                    message.role === 'user'
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-muted text-foreground'
+                  className={`max-w-[85%] text-sm leading-relaxed ${
+                    message.role === 'user' ? 'bg-muted px-3 py-2' : ''
                   }`}
                 >
                   {message.text}
@@ -157,7 +164,7 @@ export default function CvChatAssistant() {
             ))}
             {isLoading ? (
               <div className="flex justify-start">
-                <div className="bg-muted text-muted-foreground flex items-center gap-2 rounded-lg px-3 py-2 text-sm">
+                <div className="text-ink-2 flex items-center gap-2 text-sm">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                   Thinking
                 </div>
@@ -174,7 +181,7 @@ export default function CvChatAssistant() {
                   type="button"
                   onClick={() => sendMessage(suggestion)}
                   disabled={isLoading}
-                  className="border-border bg-background text-muted-foreground hover:text-foreground rounded-full border px-2.5 py-1 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+                  className="border-input text-ink-2 hover:bg-muted hover:text-foreground min-h-7 border px-2.5 py-1 text-xs disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {suggestion}
                 </button>
@@ -188,7 +195,7 @@ export default function CvChatAssistant() {
               }}
             >
               <label htmlFor="cv-chat-message" className="sr-only">
-                Ask Vimal a question
+                Ask a question about Vimal
               </label>
               <textarea
                 ref={inputRef}
@@ -199,12 +206,12 @@ export default function CvChatAssistant() {
                 rows={1}
                 maxLength={400}
                 placeholder="Ask about experience..."
-                className="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring min-h-10 flex-1 resize-none rounded-md border px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                className="border-input bg-background placeholder:text-ink-2 min-h-11 flex-1 resize-none border px-3 py-2.5 text-sm"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
-                className="bg-primary text-primary-foreground hover:bg-primary/90 flex h-11 w-11 shrink-0 items-center justify-center rounded-md transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+                className="bg-primary text-primary-foreground hover:bg-link flex h-11 w-11 shrink-0 items-center justify-center disabled:cursor-not-allowed disabled:opacity-60"
                 aria-label="Send message"
                 title="Send"
               >
@@ -213,7 +220,7 @@ export default function CvChatAssistant() {
             </form>
             <a
               href={`mailto:${CV_ASSISTANT_EMAIL}`}
-              className="text-muted-foreground hover:text-foreground mt-2 flex items-center gap-1.5 text-xs transition-colors"
+              className="text-ink-2 hover:text-link mt-2 flex items-center gap-1.5 py-1 text-xs"
             >
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
               {CV_ASSISTANT_EMAIL}
@@ -222,20 +229,17 @@ export default function CvChatAssistant() {
         </section>
       ) : null}
       <button
-        ref={returnFocusRef}
+        ref={launcherRef}
         type="button"
-        onClick={() => setIsOpen(true)}
-        className={`bg-primary text-primary-foreground hover:bg-primary/90 h-12 w-12 items-center justify-center gap-2 rounded-full text-sm font-semibold shadow-xl shadow-black/20 transition-transform hover:-translate-y-0.5 sm:w-auto sm:px-4 ${isOpen ? 'hidden' : 'flex'}`}
-        aria-label="Open Ask Vimal CV assistant"
+        onClick={() => {
+          openerRef.current = launcherRef.current;
+          setIsOpen(true);
+        }}
+        className={`bg-primary text-primary-foreground hover:bg-link h-12 w-12 items-center justify-center text-sm font-semibold sm:w-auto sm:px-4 ${isOpen ? 'hidden' : 'flex'}`}
+        aria-label="Ask about my CV"
       >
-        <span className="relative flex h-5 w-5 items-center justify-center">
-          <MessageCircle className="h-5 w-5" aria-hidden="true" />
-          <Sparkles
-            className="absolute -top-2 -right-2 h-3.5 w-3.5 text-primary-foreground"
-            aria-hidden="true"
-          />
-        </span>
-        <span className="hidden sm:inline">Ask Vimal</span>
+        <MessageCircle className="h-5 w-5 sm:hidden" aria-hidden="true" />
+        <span className="hidden sm:inline">Ask about my CV</span>
       </button>
     </div>
   );

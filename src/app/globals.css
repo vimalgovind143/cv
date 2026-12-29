@@ -1,504 +1,255 @@
 @config '../../tailwind.config.js';
 @import 'tailwindcss';
+@import './ledger.css';
 
 @layer base {
   :root {
-    --background: 210 24% 98%;
-    --foreground: 216 24% 12%;
+    color-scheme: light;
 
-    --card: 0 0% 100%;
-    --card-foreground: 216 24% 12%;
+    /* Ledger paper, ink and the red margin rule. */
+    --paper: #eaf1eb;
+    --ink: #10241b;
+    --ink-2: #42584c;
+    --rule: #b3c8b9;
+    --margin: #bf3a32;
+    --link: #1b4a91;
+    --mark: #d9e6db;
+    --code-bg: #14231c;
+    --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 216 24% 12%;
-
-    --primary: 146 55% 28%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 194 75% 30%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 210 20% 93%;
-    --muted-foreground: 215 12% 43%;
-
-    --accent: 146 55% 28%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 214 18% 84%;
-    --input: 214 18% 84%;
-    --ring: 146 55% 28%;
-
-    --radius: 0.5rem;
-
-    --neon-green: #146a37;
-    --neon-blue: #0b6175;
-    --neon-yellow: #785200;
-    --on-neon: #ffffff;
+    /* Names the shared UI components (dialog, command menu, chat) read. */
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: var(--paper);
+    --card-foreground: var(--ink);
+    --popover: var(--paper);
+    --popover-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--paper);
+    --secondary: var(--mark);
+    --secondary-foreground: var(--ink);
+    --muted: var(--mark);
+    --muted-foreground: var(--ink-2);
+    --accent: var(--mark);
+    --accent-foreground: var(--ink);
+    --destructive: var(--margin);
+    --destructive-foreground: var(--paper);
+    --border: var(--rule);
+    --input: var(--ink-2);
+    --ring: var(--link);
+    --radius: 0rem;
   }
 
+  /* Dark mode is the carbon copy: indigo sheet, pale strokes. */
   .dark {
-    --background: 216 24% 7%;
-    --foreground: 210 22% 92%;
-
-    --card: 216 22% 10%;
-    --card-foreground: 210 22% 92%;
-
-    --popover: 216 22% 10%;
-    --popover-foreground: 210 22% 92%;
-
-    --primary: 143 73% 64%;
-    --primary-foreground: 216 24% 7%;
-
-    --secondary: 190 83% 67%;
-    --secondary-foreground: 216 24% 7%;
-
-    --muted: 216 18% 16%;
-    --muted-foreground: 210 13% 66%;
-
-    --accent: 143 73% 64%;
-    --accent-foreground: 216 24% 7%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 22% 92%;
-
-    --border: 216 16% 22%;
-    --input: 216 16% 22%;
-    --ring: 143 73% 64%;
-
-    --neon-green: #5ee787;
-    --neon-blue: #66d9ef;
-    --neon-yellow: oklch(90.5% 0.182 98.111);
-    --on-neon: #0b1118;
-  }
-}
-
-/* Temporary 80s computer-terminal presentation. Set NEXT_PUBLIC_SITE_THEME=modern to disable. */
-html[data-site-theme='eighties'] {
-  --background: 48 38% 94%;
-  --foreground: 162 42% 12%;
-  --card: 48 42% 97%;
-  --card-foreground: 162 42% 12%;
-  --popover: 48 42% 97%;
-  --popover-foreground: 162 42% 12%;
-  --primary: 157 73% 24%;
-  --primary-foreground: 48 38% 96%;
-  --secondary: 190 85% 27%;
-  --secondary-foreground: 48 38% 96%;
-  --muted: 48 24% 87%;
-  --muted-foreground: 164 15% 35%;
-  --accent: 157 73% 24%;
-  --accent-foreground: 48 38% 96%;
-  --border: 158 27% 48%;
-  --input: 158 27% 48%;
-  --ring: 157 73% 24%;
-  --radius: 0.125rem;
-  --neon-green: #0f5f36;
-  --neon-blue: #0a596b;
-  --neon-yellow: #6d4a00;
-  --on-neon: #ffffff;
-}
-
-html.dark[data-site-theme='eighties'] {
-  --background: 165 50% 3%;
-  --foreground: 145 72% 79%;
-  --card: 164 45% 5%;
-  --card-foreground: 145 72% 79%;
-  --popover: 164 45% 5%;
-  --popover-foreground: 145 72% 79%;
-  --primary: 142 86% 60%;
-  --primary-foreground: 165 50% 3%;
-  --secondary: 187 96% 61%;
-  --secondary-foreground: 165 50% 3%;
-  --muted: 162 29% 11%;
-  --muted-foreground: 151 28% 62%;
-  --accent: 142 86% 60%;
-  --accent-foreground: 165 50% 3%;
-  --border: 151 48% 27%;
-  --input: 151 48% 27%;
-  --ring: 142 86% 60%;
-  --radius: 0.125rem;
-  --neon-green: #5ee787;
-  --neon-blue: #66d9ef;
-  --neon-yellow: oklch(90.5% 0.182 98.111);
-  --on-neon: #0b1118;
-}
-
-html[data-site-theme='eighties'] body {
-  font-synthesis: none;
-}
-
-html[data-site-theme='eighties'] .site-shell {
-  isolation: isolate;
-  position: relative;
-}
-
-html[data-site-theme='eighties'] .site-shell::before,
-html[data-site-theme='eighties'] .site-shell::after {
-  content: '';
-  inset: 0;
-  pointer-events: none;
-  position: fixed;
-  z-index: 40;
-}
-
-html[data-site-theme='eighties'] .site-shell::before {
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 3px,
-    hsl(var(--foreground) / 0.025) 3px,
-    hsl(var(--foreground) / 0.025) 4px
-  );
-}
-
-html.dark[data-site-theme='eighties'] .site-shell::after {
-  box-shadow: inset 0 0 140px hsl(165 80% 1% / 0.72);
-}
-
-html[data-site-theme='eighties'] .site-main {
-  background-image: linear-gradient(hsl(var(--border) / 0.08) 1px, transparent 1px);
-  background-size: 100% 32px;
-}
-
-html[data-site-theme='eighties'] .site-navigation {
-  border-bottom-width: 2px;
-  box-shadow:
-    0 3px 0 hsl(var(--background)),
-    0 4px 0 hsl(var(--border) / 0.55);
-}
-
-html[data-site-theme='eighties'] .site-footer {
-  border-top-width: 2px;
-  box-shadow:
-    0 -3px 0 hsl(var(--background)),
-    0 -4px 0 hsl(var(--border) / 0.55);
-}
-
-html[data-site-theme='eighties'] .site-wordmark,
-html[data-site-theme='eighties'] h1,
-html[data-site-theme='eighties'] h2,
-html[data-site-theme='eighties'] h3 {
-  font-family: var(--font-mono), monospace;
-}
-
-html[data-site-theme='eighties'] .site-wordmark,
-html[data-site-theme='eighties'] h1,
-html[data-site-theme='eighties'] h2 {
-  text-transform: uppercase;
-}
-
-html.dark[data-site-theme='eighties'] h1,
-html.dark[data-site-theme='eighties'] h2 {
-  text-shadow: 0 0 14px hsl(var(--primary) / 0.2);
-}
-
-.eighties-statusline,
-html[data-site-theme='modern'] .eighties-statusline,
-html:not([data-site-theme='eighties']) .eighties-statusline {
-  display: none !important;
-}
-
-html[data-site-theme='eighties'] .eighties-statusline {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-  display: flex !important;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.68rem;
-  font-weight: 700;
-  justify-content: space-between;
-  letter-spacing: 0;
-  line-height: 1;
-  padding: 0.42rem max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
-  position: relative;
-  text-transform: uppercase;
-  z-index: 20;
-}
-
-html[data-site-theme='eighties'] .system-status {
-  border-radius: 0;
-  box-shadow: 3px 3px 0 hsl(var(--border) / 0.55);
-  text-transform: uppercase;
-}
-
-html[data-site-theme='eighties'] .system-status > span {
-  border-radius: 0;
-  box-shadow: 0 0 8px hsl(var(--primary) / 0.7);
-}
-
-html[data-site-theme='eighties'] article,
-html[data-site-theme='eighties'] .profile-console,
-html[data-site-theme='eighties'] .stat-register,
-html[data-site-theme='eighties'] .terminal-window {
-  box-shadow: 4px 4px 0 hsl(var(--border) / 0.35);
-}
-
-html[data-site-theme='eighties'] .terminal-window {
-  backdrop-filter: none;
-}
-
-html[data-site-theme='eighties'] .terminal-titlebar {
-  border-bottom-style: double;
-  border-bottom-width: 3px;
-}
-
-html[data-site-theme='eighties'] .terminal-titlebar > span:nth-child(-n + 3) {
-  border: 1px solid hsl(var(--foreground) / 0.35);
-  border-radius: 0;
-  height: 0.65rem;
-  width: 0.65rem;
-}
-
-html[data-site-theme='eighties'] .profile-console img {
-  filter: grayscale(1) contrast(1.08) sepia(0.16);
-}
-
-html.dark[data-site-theme='eighties'] .profile-console img {
-  filter: grayscale(1) contrast(1.15) sepia(0.35) hue-rotate(74deg) saturate(0.85);
-}
-
-html[data-site-theme='eighties'] ::selection {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-}
-
-@media (max-width: 639px) {
-  html[data-site-theme='eighties'] .eighties-statusline span:last-child {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-site-theme='eighties'] .cursor-blink {
-    animation: none;
+    color-scheme: dark;
+    --paper: #161b2e;
+    --ink: #e2e7f4;
+    --ink-2: #a5afcc;
+    --rule: #363f61;
+    --margin: #f0796f;
+    --link: #a3bcff;
+    --mark: #212842;
+    --code-bg: #0e1220;
   }
 
-  html[data-site-theme='eighties'] .site-shell::before {
-    display: none;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground antialiased;
-  }
-  /* Mobile-specific improvements */
+
   html {
-    @apply overflow-x-hidden;
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans), 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums lining-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--link);
+    color: var(--paper);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition: none !important;
+    }
   }
 }
 
-.print-force-new-page {
-  page-break-before: always;
-}
-
-.print-break-avoid {
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-@media print {
-  @page {
-    size: A4;
-    margin: 12mm;
+/* Article body */
+@layer components {
+  .prose {
+    overflow-wrap: break-word;
   }
 
-  :root,
-  .dark,
-  html[data-site-theme='eighties'],
-  html.dark[data-site-theme='eighties'] {
-    --background: 0 0% 100%;
-    --foreground: 216 24% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 216 24% 10%;
-    --muted: 210 18% 94%;
-    --muted-foreground: 215 12% 34%;
-    --border: 214 18% 76%;
-    --primary: 146 52% 28%;
-    --primary-foreground: 0 0% 100%;
-    --neon-green: #146a37;
-    --neon-blue: #0b6175;
-    --neon-yellow: #785200;
-    --on-neon: #ffffff;
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    font-weight: 600;
+    font-stretch: 84%;
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
-  html[data-site-theme='eighties'] .eighties-statusline {
-    display: none !important;
+  .prose h2 {
+    margin: 3rem 0 0.9rem;
+    font-size: 1.75rem;
   }
 
-  .prose pre,
-  .prose pre *,
-  .hljs,
-  .hljs * {
-    background: white !important;
-    color: #111827 !important;
+  .prose h3 {
+    margin: 2.25rem 0 0.6rem;
+    font-size: 1.375rem;
+  }
+
+  .prose h4 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.125rem;
+  }
+
+  .prose > :first-child {
+    margin-top: 0;
+  }
+
+  .prose p {
+    margin-bottom: 1.1rem;
+    line-height: 1.65;
+  }
+
+  .prose a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .prose a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .prose code {
+    background: var(--mark);
+    padding: 0.1em 0.35em;
+    font-family: var(--font-mono);
+    font-size: 0.875em;
   }
 
   .prose pre {
-    overflow: visible;
-    white-space: pre-wrap;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    background: var(--code-bg);
+    padding: 1rem 1.15rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .prose pre code {
+    background: transparent;
+    padding: 0;
+    color: #e6eee9;
+  }
+
+  .prose ul,
+  .prose ol {
+    margin: 0 0 1.1rem 1.4rem;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose .contains-task-list {
+    list-style: none;
+  }
+
+  .prose li {
+    margin-bottom: 0.4rem;
+  }
+
+  .prose li::marker {
+    color: var(--ink-2);
+  }
+
+  .prose blockquote {
+    margin: 1.5rem 0;
+    border-left: 3px double var(--margin);
+    padding-left: 1.15rem;
+    color: var(--ink-2);
+  }
+
+  .prose img {
+    margin: 1.5rem 0;
+  }
+
+  .prose hr {
+    margin: 2.5rem 0;
+    border-color: var(--rule);
   }
 
   .table-scroll {
-    overflow: visible;
+    margin: 1.5rem 0;
+    max-width: 100%;
+    overflow-x: auto;
   }
 
-  html,
-  body {
-    background: white !important;
-    color: #111827 !important;
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
   }
 
-  body {
-    print-color-adjust: economy;
-    -webkit-print-color-adjust: economy;
+  .prose th,
+  .prose td {
+    border-block: 1px solid var(--rule);
+    padding: 0.6rem 1rem 0.6rem 0;
+    vertical-align: top;
   }
 
-  main {
-    background: none !important;
-    padding-bottom: 0 !important;
+  .prose th {
+    font-weight: 600;
   }
 
-  .site-shell::before,
-  .site-shell::after {
-    display: none !important;
-  }
-
-  main * {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  * {
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
-
-  a {
-    color: inherit !important;
-    text-decoration: none !important;
+  /* Leave column alignment set by the Markdown source alone. */
+  .prose th:not([align]) {
+    text-align: left;
   }
 }
 
-/* Blog-specific styles */
-.prose {
-  @apply font-body text-foreground;
-}
-
-.prose h1,
-.prose h2,
-.prose h3,
-.prose h4 {
-  @apply font-heading text-foreground font-bold;
-}
-
-.prose h1 {
-  @apply mb-4 text-3xl md:text-4xl;
-}
-
-.prose h2 {
-  @apply mt-8 mb-3 text-2xl md:text-3xl;
-}
-
-.prose h3 {
-  @apply mt-6 mb-2 text-xl md:text-2xl;
-}
-
-.prose p {
-  @apply mb-4 leading-relaxed;
-}
-
-.prose a {
-  @apply text-neon-blue hover:underline;
-}
-
-.prose code {
-  @apply bg-muted text-neon-green rounded px-2 py-1 font-mono text-sm;
-}
-
-.prose pre {
-  @apply border-border bg-terminal-bg mb-4 overflow-x-auto rounded-lg border p-4;
-}
-
-.prose pre code {
-  @apply text-code-text bg-transparent p-0;
-}
-
-.prose ul,
-.prose ol {
-  @apply mb-4 ml-6;
-}
-
-.prose ul {
-  @apply list-disc;
-}
-
-.prose ol {
-  @apply list-decimal;
-}
-
-/* Task lists already show a checkbox. */
-.prose .contains-task-list {
-  @apply list-none;
-}
-
-.prose li {
-  @apply mb-2;
-}
-
-.prose blockquote {
-  @apply border-neon-green text-muted-foreground border-l-4 pl-4 italic;
-}
-
-.prose img {
-  @apply mb-4 rounded-lg;
-}
-
-.prose hr {
-  @apply border-border my-8;
-}
-
-.prose table {
-  @apply mb-4 w-full border-collapse;
-}
-
-.table-scroll {
-  @apply my-4 max-w-full overflow-x-auto;
-}
-
-.table-scroll:focus-visible {
-  outline: 2px solid hsl(var(--ring));
-  outline-offset: 2px;
-}
-
-.table-scroll table {
-  @apply my-0;
-}
-
-.prose th,
-.prose td {
-  @apply border-border border px-4 py-2;
-}
-
-.prose th {
-  @apply bg-muted font-semibold;
-}
-
-/* Leave column alignment set by the Markdown source alone. */
-.prose th:not([align]) {
-  @apply text-left;
-}
-
-/* Syntax highlighting overrides for highlight.js */
-.hljs {
-  @apply bg-terminal-bg text-code-text;
+/* highlight.js colours: code blocks are dark in both themes. */
+.hljs,
+.hljs-subst,
+.hljs-params,
+.hljs-function {
+  @apply text-code-text;
 }
 
 .hljs-keyword,
@@ -548,13 +299,6 @@ html[data-site-theme='eighties'] ::selection {
   @apply text-code-red;
 }
 
-/* Interpolations and signatures inside a coloured parent go back to plain text. */
-.hljs-subst,
-.hljs-params,
-.hljs-function {
-  @apply text-code-text;
-}
-
 .hljs-comment,
 .hljs-quote {
   @apply text-code-comment italic;
@@ -564,90 +308,58 @@ html[data-site-theme='eighties'] ::selection {
   @apply italic;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+.print-break-avoid {
+  break-inside: avoid;
 }
 
-::-webkit-scrollbar-track {
-  @apply bg-background;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-muted-foreground/30 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-muted-foreground/50;
-}
-
-/* Selection highlight */
-::selection {
-  @apply bg-neon-green/30 text-foreground;
-}
-
-/* Terminal cursor animation */
-@keyframes blink {
-  0%,
-  50% {
-    opacity: 1;
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
   }
-  51%,
-  100% {
-    opacity: 0;
+
+  :root,
+  .dark {
+    color-scheme: light;
+    --paper: #ffffff;
+    --ink: #111827;
+    --ink-2: #374151;
+    --rule: #c4cbd3;
+    --margin: #111827;
+    --link: #111827;
+    --mark: #ffffff;
+    --code-bg: #ffffff;
   }
-}
 
-.cursor-blink {
-  animation: blink 1s infinite;
-}
-
-.pointer-tech-spark {
-  --spark-x: 0;
-  --spark-y: -32px;
-  --spark-rotate: 0deg;
-  position: absolute;
-  translate: -50% -50%;
-  animation: pointer-tech-spark 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  border: 1px solid hsl(var(--border) / 0.72);
-  border-radius: 999px;
-  background:
-    linear-gradient(135deg, hsl(var(--card) / 0.92), hsl(var(--muted) / 0.72)), hsl(var(--card));
-  box-shadow:
-    0 10px 28px hsl(var(--foreground) / 0.1),
-    0 0 18px hsl(var(--primary) / 0.16);
-  color: hsl(var(--primary));
-  font-family: var(--font-mono), monospace;
-  font-size: 0.68rem;
-  font-weight: 700;
-  line-height: 1;
-  padding: 0.28rem 0.42rem;
-  transform: translate3d(0, 0, 0) rotate(0deg) scale(0.9);
-  white-space: nowrap;
-  will-change: opacity, transform;
-}
-
-.dark .pointer-tech-spark {
-  border-color: hsl(var(--primary) / 0.28);
-  background:
-    linear-gradient(135deg, hsl(var(--card) / 0.88), hsl(var(--primary) / 0.12)), hsl(var(--card));
-  box-shadow:
-    0 12px 34px hsl(0 0% 0% / 0.3),
-    0 0 22px hsl(var(--primary) / 0.24);
-}
-
-@keyframes pointer-tech-spark {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.72);
+  /* Spacing and type are in rem, so this scales the whole page for paper. */
+  html {
+    font-size: 12.5px;
   }
-  18% {
-    opacity: 1;
+
+  body {
+    font-size: 9.5pt;
+    line-height: 1.4;
   }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--spark-x), var(--spark-y), 0) rotate(var(--spark-rotate))
-      scale(1.08);
+
+  .hljs,
+  .hljs * {
+    color: #111827 !important;
+  }
+
+  .prose pre {
+    overflow: visible;
+    white-space: pre-wrap;
+  }
+
+  .prose pre code {
+    color: #111827;
+  }
+
+  .table-scroll {
+    overflow: visible;
+  }
+
+  a {
+    text-decoration: none !important;
   }
 }

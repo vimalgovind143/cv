@@ -1,0 +1,475 @@
+/*
+ * Ledger layout: a label column, the words, and a figure column on the right of
+ * one red margin rule that runs the full height of the page.
+ */
+@layer components {
+  :root {
+    --label: 10rem;
+    --figure: 19rem;
+    --gutter: 1.75rem;
+  }
+
+  .sheet {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .sheet::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(2rem + var(--figure));
+    border-left: 3px double var(--margin);
+    pointer-events: none;
+  }
+
+  .l-row {
+    display: grid;
+    column-gap: var(--gutter);
+    grid-template-columns: var(--label) minmax(0, 1fr) calc(var(--figure) - var(--gutter));
+  }
+
+  /* Label and words together. */
+  .l-wide {
+    grid-column: 1 / 3;
+    padding-right: 1.5rem;
+  }
+
+  /* Words only, clear of the margin rule. */
+  .l-main {
+    grid-column: 2;
+    padding-right: 1.5rem;
+  }
+
+  .l-label {
+    color: var(--ink-2);
+  }
+
+  .l-fig {
+    text-align: right;
+  }
+
+  .l-line {
+    align-items: baseline;
+    border-top: 1px solid var(--rule);
+    padding: 0.85rem 0;
+  }
+
+  .l-section {
+    padding-top: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  .l-head {
+    padding-bottom: 2.25rem;
+  }
+
+  .l-display,
+  .l-title,
+  .l-big,
+  .l-entry {
+    word-spacing: 0.08em;
+  }
+
+  .l-display {
+    font-size: clamp(2.5rem, 5.6vw, 4.9rem);
+    font-stretch: 74%;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .l-page-title {
+    font-size: clamp(2.25rem, 4.6vw, 3.9rem);
+    line-height: 1;
+  }
+
+  .l-title {
+    font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+    font-stretch: 78%;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .l-entry {
+    font-size: 1.375rem;
+    font-stretch: 88%;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .l-big {
+    font-size: 1.625rem;
+    font-stretch: 78%;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .l-lead {
+    max-width: 36rem;
+    color: var(--ink-2);
+    font-size: 1.1875rem;
+    text-wrap: pretty;
+  }
+
+  .l-note {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .l-link {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .l-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .l-button {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.7rem 1.25rem;
+    font-weight: 600;
+  }
+
+  .l-button:hover {
+    background: var(--link);
+  }
+
+  /* Header and footer */
+  .site-header {
+    align-items: baseline;
+    padding: 1.5rem 0;
+  }
+
+  .site-header nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .site-header nav a {
+    padding: 0.4rem 0;
+  }
+
+  .site-header nav a[aria-current] {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-header .l-fig {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.25rem;
+  }
+
+  .site-header .l-fig button {
+    color: var(--ink-2);
+    padding: 0.4rem 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--rule);
+    margin-top: clamp(4rem, 8vw, 6rem);
+    padding: 1.25rem 0 5.5rem;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  /* Home: hero */
+  .hero {
+    align-items: end;
+    padding: clamp(2rem, 4vw, 3.5rem) 0 2.75rem;
+  }
+
+  .portrait img {
+    aspect-ratio: 1;
+    filter: grayscale(1) contrast(1.05);
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .portrait p {
+    margin-top: 0.6rem;
+  }
+
+  /* Project rows that open in place */
+  .project-row {
+    border-top: 1px solid var(--rule);
+  }
+
+  .project-row:last-of-type {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .project-row summary {
+    align-items: baseline;
+    list-style: none;
+    padding: 1.15rem 0;
+  }
+
+  .project-row summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .project-row summary .l-entry {
+    padding-right: 1.5rem;
+  }
+
+  .project-row summary .l-entry::after {
+    color: var(--link);
+    content: '+';
+    font-weight: 400;
+    margin-left: 0.5rem;
+  }
+
+  .project-row[open] summary .l-entry::after {
+    content: '\2212';
+  }
+
+  .project-row summary:hover .l-entry {
+    color: var(--link);
+  }
+
+  /* Career: responsibilities add up in the figure column as the periods are read. */
+  .career-steps {
+    grid-column: 1 / 3;
+  }
+
+  .career-step {
+    display: grid;
+    border-top: 1px solid var(--rule);
+    column-gap: var(--gutter);
+    grid-template-columns: var(--label) minmax(0, 1fr);
+    padding: 1.75rem 1.5rem 4.5rem 0;
+  }
+
+  .career-step[data-current] .l-label {
+    color: var(--margin);
+    font-weight: 600;
+  }
+
+  .career-points {
+    margin-top: 1rem;
+    max-width: 34rem;
+  }
+
+  .career-points li {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--rule);
+    gap: 1rem;
+    padding: 0.35rem 0;
+  }
+
+  .career-total {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.75rem;
+  }
+
+  .career-total .years b {
+    color: var(--ink);
+    font-size: 4.5rem;
+    font-stretch: 74%;
+    font-weight: 600;
+    line-height: 0.9;
+    margin-right: 0.35rem;
+  }
+
+  .career-total li {
+    border-top: 1px solid var(--rule);
+    color: var(--ink-2);
+    opacity: 0;
+    padding: 0.55rem 0;
+    transition: opacity 0.25s;
+  }
+
+  .career-total li[data-held] {
+    opacity: 1;
+  }
+
+  .career-total li[data-latest] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .career-total .balance {
+    border: solid var(--ink);
+    border-width: 2px 0;
+    height: 6px;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .career-total[data-done] .balance {
+    transform: scaleX(1);
+  }
+
+  .contact-mail {
+    display: inline-block;
+    font-size: clamp(1.7rem, 4.2vw, 3.4rem);
+    font-stretch: 78%;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  @media (max-width: 60rem) {
+    :root {
+      --label: 7.5rem;
+      --figure: 14rem;
+      --gutter: 1.25rem;
+    }
+
+    .career-total .years b {
+      font-size: 3.25rem;
+    }
+  }
+
+  /* Phone: one column. The margin rule moves to the left edge. */
+  @media screen and (max-width: 46rem) {
+    .sheet {
+      padding: 0 1.25rem 0 1.75rem;
+    }
+
+    .sheet::before {
+      left: 0.75rem;
+      right: auto;
+    }
+
+    .l-row,
+    .career-step {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .l-wide,
+    .l-main,
+    .career-steps {
+      grid-column: 1;
+      padding-right: 0;
+    }
+
+    .l-fig {
+      text-align: left;
+    }
+
+    .l-line {
+      row-gap: 0.15rem;
+    }
+
+    .site-header {
+      grid-template-columns: 1fr auto;
+      row-gap: 0.5rem;
+    }
+
+    .site-header nav {
+      grid-column: 1 / 3;
+      grid-row: 2;
+      gap: 1.5rem;
+    }
+
+    .site-footer {
+      row-gap: 0.75rem;
+    }
+
+    .hero {
+      padding-top: 1.5rem;
+      row-gap: 2rem;
+    }
+
+    .portrait {
+      display: grid;
+      align-items: end;
+      gap: 1rem;
+      grid-template-columns: 6rem 1fr;
+    }
+
+    .portrait p {
+      margin: 0;
+    }
+
+    .project-row summary {
+      row-gap: 0.3rem;
+    }
+
+    .project-row summary .l-big {
+      font-size: 1.25rem;
+    }
+
+    .career-step {
+      padding: 1.25rem 0 1.75rem;
+      row-gap: 0.25rem;
+    }
+
+    .career-step[data-current] .l-label {
+      color: var(--ink-2);
+      font-weight: 400;
+    }
+
+    .career-total {
+      position: static;
+    }
+  }
+}
+
+@media print {
+  :root {
+    --label: 8rem;
+    --figure: 11rem;
+    --gutter: 1rem;
+  }
+
+  .sheet {
+    max-width: none;
+    padding: 0;
+  }
+
+  .sheet::before {
+    display: none;
+  }
+
+  .l-section {
+    padding-top: 1.5rem;
+  }
+
+  .l-head {
+    padding-bottom: 0.75rem;
+  }
+
+  .l-page-title,
+  .l-title {
+    font-size: 1.5rem;
+  }
+
+  .l-entry {
+    font-size: 1.15rem;
+  }
+
+  .l-lead {
+    max-width: none;
+    font-size: 1em;
+  }
+
+  .l-line {
+    padding: 0.5rem 0;
+  }
+}

@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { useEffect, useRef, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import {
   CommandDialog,
@@ -11,7 +11,6 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-  CommandShortcut,
 } from '@/components/ui/command';
 import {
   Home,
@@ -19,7 +18,6 @@ import {
   BookOpen,
   FileText,
   Printer,
-  Tv,
   Sun,
   Moon,
   Copy,
@@ -29,11 +27,6 @@ import {
 } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon, XIcon, IGIcon } from '@/components/icons';
 import { RESUME_DATA } from '@/data/resume-data';
-import { toggleSiteStyle, useSiteStyle } from './SiteStyleToggle';
-
-interface Props {
-  links?: { url: string; title: string }[];
-}
 
 export function openCommandMenu() {
   if (typeof window !== 'undefined') {
@@ -41,12 +34,13 @@ export function openCommandMenu() {
   }
 }
 
-export const CommandMenu = ({ links = [] }: Props) => {
+export const CommandMenu = () => {
   const [open, setOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
+  const printPending = useRef(false);
   const { setTheme, resolvedTheme } = useTheme();
-  const [siteStyle] = useSiteStyle();
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -65,6 +59,25 @@ export const CommandMenu = ({ links = [] }: Props) => {
       window.removeEventListener('open-command-menu', handleOpen);
     };
   }, []);
+
+  // "Print the CV" from another page: print once /about has rendered.
+  useEffect(() => {
+    const shouldPrint = printPending.current && pathname === '/about';
+    printPending.current = false;
+    if (!shouldPrint) return;
+
+    const frame = requestAnimationFrame(() => window.print());
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
+
+  const printCv = () => {
+    if (pathname === '/about') {
+      window.print();
+      return;
+    }
+    printPending.current = true;
+    router.push('/about');
+  };
 
   const runCommand = (action: () => void) => {
     setOpen(false);
@@ -113,7 +126,7 @@ export const CommandMenu = ({ links = [] }: Props) => {
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
-      <CommandInput placeholder="Type a command or search..." />
+      <CommandInput placeholder="Search pages and actions" />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
 
@@ -127,25 +140,25 @@ export const CommandMenu = ({ links = [] }: Props) => {
             <span>Home</span>
           </CommandItem>
           <CommandItem
-            value="projects portfolio work applications apps"
+            value="work projects portfolio applications apps"
             onSelect={() => runCommand(() => router.push('/projects'))}
           >
             <FolderGit2 className="mr-2 h-4 w-4" />
-            <span>Projects</span>
+            <span>Work</span>
           </CommandItem>
           <CommandItem
-            value="blog articles writing tech posts"
+            value="writing blog articles tech posts"
             onSelect={() => runCommand(() => router.push('/blog'))}
           >
             <BookOpen className="mr-2 h-4 w-4" />
-            <span>Blog</span>
+            <span>Writing</span>
           </CommandItem>
           <CommandItem
-            value="resume cv about experience skills education bio"
+            value="cv resume about experience skills education bio"
             onSelect={() => runCommand(() => router.push('/about'))}
           >
             <FileText className="mr-2 h-4 w-4" />
-            <span>Resume / CV</span>
+            <span>CV</span>
           </CommandItem>
         </CommandGroup>
 
@@ -155,20 +168,10 @@ export const CommandMenu = ({ links = [] }: Props) => {
         <CommandGroup heading="Actions">
           <CommandItem
             value="print export pdf resume document download"
-            onSelect={() => runCommand(() => window.print())}
+            onSelect={() => runCommand(printCv)}
           >
             <Printer className="mr-2 h-4 w-4" />
-            <span>Export / Print Resume</span>
-            <CommandShortcut>Print</CommandShortcut>
-          </CommandItem>
-          <CommandItem
-            value="aesthetic crt modern 80s terminal style retro switch toggle"
-            onSelect={() => runCommand(() => toggleSiteStyle())}
-          >
-            <Tv className="mr-2 h-4 w-4" />
-            <span>
-              Switch Style ({siteStyle === 'eighties' ? 'Switch to Modern' : 'Switch to 80s CRT'})
-            </span>
+            <span>Print the CV</span>
           </CommandItem>
           <CommandItem
             value="theme dark light color mode toggle"
@@ -179,17 +182,13 @@ export const CommandMenu = ({ links = [] }: Props) => {
             ) : (
               <Moon className="mr-2 h-4 w-4" />
             )}
-            <span>Toggle Theme ({resolvedTheme === 'dark' ? 'Light' : 'Dark'})</span>
+            <span>Switch to {resolvedTheme === 'dark' ? 'light' : 'dark'} mode</span>
           </CommandItem>
           <CommandItem
             value={`copy email hey@hellovg.win contact mail message`}
             onSelect={handleCopyEmail}
           >
-            {copiedEmail ? (
-              <Check className="mr-2 h-4 w-4 text-emerald-500" />
-            ) : (
-              <Copy className="mr-2 h-4 w-4" />
-            )}
+            {copiedEmail ? <Check className="mr-2 h-4 w-4" /> : <Copy className="mr-2 h-4 w-4" />}
             <span>Copy Email ({RESUME_DATA.contact.email})</span>
           </CommandItem>
         </CommandGroup>
@@ -211,33 +210,15 @@ export const CommandMenu = ({ links = [] }: Props) => {
           ))}
           <CommandItem
             value="rss feed xml subscribe blog updates syndication"
-            onSelect={() => runCommand(() => router.push('/feed.xml'))}
+            // A static file, not a route, so the router cannot load it.
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+            onSelect={() => runCommand(() => window.location.assign('/feed.xml'))}
           >
             <Rss className="mr-2 h-4 w-4" />
             <span>RSS Feed (/feed.xml)</span>
             <ExternalLink className="text-muted-foreground ml-auto h-3.5 w-3.5" />
           </CommandItem>
         </CommandGroup>
-
-        {links.length > 0 && (
-          <>
-            <CommandSeparator />
-            <CommandGroup heading="Custom Links">
-              {links.map(({ url, title }) => (
-                <CommandItem
-                  key={url}
-                  value={`${title} link external`}
-                  onSelect={() =>
-                    runCommand(() => window.open(url, '_blank', 'noopener,noreferrer'))
-                  }
-                >
-                  <ExternalLink className="mr-2 h-4 w-4" />
-                  <span>{title}</span>
-                </CommandItem>
-              ))}
-            </CommandGroup>
-          </>
-        )}
       </CommandList>
     </CommandDialog>
   );

@@ -34,6 +34,14 @@ function demoteH1(html: string): string {
 }
 
 /**
+ * Drop a leading `# Title` that repeats the frontmatter title: the page prints it already.
+ */
+function stripRepeatedTitle(markdown: string, title: string): string {
+  const [firstLine, ...rest] = markdown.trimStart().split('\n');
+  return firstLine.trim() === `# ${title}` ? rest.join('\n') : markdown;
+}
+
+/**
  * Get all posts metadata sorted by date (newest first), then by slug
  */
 export function getAllPosts(): PostMeta[] {
@@ -74,7 +82,8 @@ export async function getPostBySlug(slug: string): Promise<Post> {
   const matterResult = matter(fileContents);
   
   // Convert markdown to HTML with syntax highlighting
-  const contentHtml = demoteH1(await renderMarkdown(matterResult.content));
+  const body = stripRepeatedTitle(matterResult.content, matterResult.data.title);
+  const contentHtml = demoteH1(await renderMarkdown(body));
   
   return {
     slug,

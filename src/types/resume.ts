@@ -16,6 +16,8 @@ export interface WorkExperience {
 export interface Project {
   title: string;
   domain: string;
+  /** Short wording for the homepage row. */
+  brief: { title: string; result: string; summary: string };
   role: string;
   impact: string;
   confidential?: boolean;
@@ -27,6 +29,17 @@ export interface Project {
     label: string;
     href: string;
   };
+}
+
+/** One period in the homepage career section. */
+export interface CareerStep {
+  period: string;
+  heading: string;
+  text: string;
+  points: { label: string; figure?: string }[];
+  /** The responsibility this period adds to the running list. */
+  adds: string;
+  yearsIn: number;
 }
 
 export interface Education {
@@ -63,4 +76,5 @@ export interface ResumeData {
   work: WorkExperience[];
   skills: string[];
   projects: Project[];
+  career: CareerStep[];
 }

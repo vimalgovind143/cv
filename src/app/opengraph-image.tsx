@@ -11,89 +11,80 @@ export const size = {
 
 export const contentType = 'image/png';
 
+const paper = '#eaf1eb';
+const ink = '#10241b';
+const ink2 = '#42584c';
+const rule = '#b3c8b9';
+const margin = '#bf3a32';
+
+const figureStyle = {
+  display: 'flex',
+  justifyContent: 'flex-end',
+  borderTop: `2px solid ${rule}`,
+  padding: '22px 0',
+  fontSize: '40px',
+} as const;
+
 export default async function Image() {
   return new ImageResponse(
     <div
       style={{
-        background: '#0d1117',
-        color: '#e8edf3',
+        position: 'relative',
+        display: 'flex',
         width: '100%',
         height: '100%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
+        background: paper,
+        color: ink,
         fontFamily: 'sans-serif',
-        padding: '72px',
       }}
     >
+      {/* Satori has no double borders, so the margin rule is two lines. */}
       <div
         style={{
-          width: '100%',
-          height: '100%',
+          position: 'absolute',
+          top: 0,
+          left: 860,
+          width: 2,
+          height: 630,
+          background: margin,
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 866,
+          width: 2,
+          height: 630,
+          background: margin,
+        }}
+      />
+      <div
+        style={{
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          border: '2px solid #27313d',
-          borderRadius: '24px',
-          padding: '56px',
-          background: '#111820',
+          justifyContent: 'center',
+          width: 868,
+          padding: '72px 56px 72px 72px',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '24px',
-          }}
-        >
-          <div
-            style={{
-              width: '76px',
-              height: '76px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              border: '2px solid #70e38f',
-              borderRadius: '16px',
-              color: '#70e38f',
-              fontSize: '32px',
-              fontWeight: 700,
-            }}
-          >
-            {RESUME_DATA.initials}
-          </div>
-          <div style={{ color: '#70e38f', fontSize: '24px' }}>cv.hellovg.win</div>
+        <div style={{ fontSize: '40px', marginBottom: '32px' }}>{RESUME_DATA.name}</div>
+        <div style={{ fontSize: '62px', lineHeight: 1.08, letterSpacing: '-0.015em' }}>
+          I design, build and modernize the ERP systems companies run on.
         </div>
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '22px',
-            maxWidth: '980px',
-          }}
-        >
-          <div style={{ fontSize: '60px', fontWeight: 700, lineHeight: 1.08 }}>
-            {RESUME_DATA.name}
-          </div>
-          <div style={{ color: '#aab5c2', fontSize: '30px', lineHeight: 1.35 }}>
-            Enterprise .NET &amp; ERP engineer focused on modernization, SQL Server, and reliable
-            operations.
-          </div>
-        </div>
-        <div
-          style={{
-            display: 'flex',
-            gap: '28px',
-            color: '#77ddeb',
-            fontSize: '21px',
-          }}
-        >
-          <div>.NET Core</div>
-          <div>SQL Server</div>
-          <div>ERP systems</div>
-          <div>Azure AI</div>
-        </div>
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'flex-end',
+          width: 332,
+          padding: '72px 56px 72px 36px',
+        }}
+      >
+        <div style={figureStyle}>18+ years</div>
+        <div style={figureStyle}>{`${RESUME_DATA.projects.length} projects`}</div>
+        <div style={{ ...figureStyle, color: ink2, fontSize: '26px' }}>cv.hellovg.win</div>
       </div>
     </div>,
     {

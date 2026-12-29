@@ -1,10 +1,8 @@
 import { Analytics } from '@vercel/analytics/react';
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { Navigation } from '@/components/Navigation';
-import BackgroundAnimation from '@/components/BackgroundAnimation';
-import PointerTechTrail from '@/components/PointerTechTrail';
 import CvChatAssistant from '@/components/CvChatAssistant';
 import { Footer } from '@/components/Footer';
 import { CommandMenu } from '@/components/command-menu';
@@ -13,16 +11,11 @@ import './globals.css';
 import type React from 'react';
 import { RESUME_DATA } from '@/data/resume-data';
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-heading',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-mono',
+  axes: ['wdth'],
+  variable: '--font-sans',
 });
 
 export const metadata: Metadata = {
@@ -108,8 +101,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
+    { media: '(prefers-color-scheme: light)', color: '#eaf1eb' },
+    { media: '(prefers-color-scheme: dark)', color: '#161b2e' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -117,20 +110,14 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const siteTheme = process.env.NEXT_PUBLIC_SITE_THEME === 'modern' ? 'modern' : 'eighties';
-
   return (
-    <html lang="en" data-site-theme={siteTheme} suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('cv-site-style');if(s==='modern'||s==='eighties'){document.documentElement.dataset.siteTheme=s;}}catch(e){}})();`,
-          }}
-        />
-      </head>
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-body bg-background text-foreground`}
-      >
+    <html
+      lang="en"
+      className={archivo.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <body>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -138,20 +125,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           disableTransitionOnChange
           storageKey="cv-theme-mode"
         >
-          <div className="site-shell bg-background text-foreground flex min-h-screen flex-col">
-            <BackgroundAnimation />
-            <PointerTechTrail />
+          <div className="sheet">
             <Navigation />
-            <div className="eighties-statusline print:hidden" aria-hidden="true">
-              <span>HELLOVG SYSTEMS // CV TERMINAL</span>
-              <span>BUILD 86.09 // ONLINE</span>
-            </div>
-            <main className="site-main relative z-10 flex-1 pb-8 sm:pb-0">{children}</main>
+            <main className="flex-1">{children}</main>
             <Footer />
-            <CvChatAssistant />
-            <CommandMenu />
-            <Analytics />
           </div>
+          <CvChatAssistant />
+          <CommandMenu />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

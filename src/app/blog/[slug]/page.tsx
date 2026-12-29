@@ -1,9 +1,7 @@
 import { getAllPosts, getAllPostSlugs, getPostBySlug, getRelatedPosts } from '@/lib/blog';
 import { generateBlogPostStructuredData } from '@/lib/structured-data';
 import { MarkdownRenderer } from '@/components/blog/MarkdownRenderer';
-import { TerminalWindow } from '@/components/TerminalWindow';
-import { Reveal } from '@/components/motion';
-import { Calendar, Tag, ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { PostRow, formatPostDate } from '@/components/blog/PostRow';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -56,11 +54,13 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
     notFound();
   }
 
-  // Newest first: "Previous" is the older neighbour, "Next" the newer one.
+  // Newest first, so the next index is the older neighbour.
   const allPosts = getAllPosts();
   const currentIndex = allPosts.findIndex((p) => p.slug === slug);
-  const prevPost = allPosts[currentIndex + 1]?.slug ?? null;
-  const nextPost = currentIndex > 0 ? allPosts[currentIndex - 1].slug : null;
+  const neighbours = [
+    { label: 'Older', post: allPosts[currentIndex + 1] },
+    { label: 'Newer', post: currentIndex > 0 ? allPosts[currentIndex - 1] : undefined },
+  ].flatMap(({ label, post }) => (post ? [{ label, post }] : []));
   const relatedPosts = getRelatedPosts(slug, post.tags, 3);
 
   const jsonLd = generateBlogPostStructuredData({
@@ -72,149 +72,82 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
   });
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-16">
+    <>
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtmlWithChildren: structured data
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Breadcrumb */}
-      <Link
-        href="/blog"
-        className="mb-8 inline-flex items-center gap-2 font-mono text-sm text-muted-foreground transition-colors hover:text-neon-green"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        ~/blog
-      </Link>
-
-      {/* Header Terminal */}
-      <Reveal immediate>
-        <TerminalWindow title={`${slug}.md`} className="mb-10">
-        <div className="space-y-1">
-          <p>
-            <span className="text-neon-blue">title</span>
-            <span className="text-muted-foreground">: </span>
-            <span className="text-neon-yellow">&quot;{post.title}&quot;</span>
-          </p>
-          <p>
-            <span className="text-neon-blue">date</span>
-            <span className="text-muted-foreground">: </span>
-            <span className="text-neon-green">{post.date}</span>
-          </p>
-          <p>
-            <span className="text-neon-blue">readingTime</span>
-            <span className="text-muted-foreground">: </span>
-            <span className="text-neon-green">{post.readingTime} min read</span>
-          </p>
-          <p>
-            <span className="text-neon-blue">tags</span>
-            <span className="text-muted-foreground">: [</span>
-            {post.tags.map((tag, i) => (
-              <span key={tag}>
-                <span className="text-neon-yellow">&quot;{tag}&quot;</span>
-                {i < post.tags.length - 1 && <span className="text-muted-foreground">, </span>}
-              </span>
-            ))}
-            <span className="text-muted-foreground">]</span>
-          </p>
-        </div>
-        </TerminalWindow>
-      </Reveal>
-
-      {/* Title — sole H1 on the page */}
-      <Reveal
-        as="h1"
-        immediate
-        delay={0.08}
-        className="mb-4 font-heading text-3xl font-bold text-foreground md:text-4xl"
-      >
-        {post.title}
-      </Reveal>
-
-      {/* Meta row */}
-      <div className="mb-10 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-        <span className="flex items-center gap-1">
-          <Calendar className="h-4 w-4" />
-          <time dateTime={post.date}>
-            {new Date(post.date).toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })}
-          </time>
-        </span>
-        <span className="flex items-center gap-1">
-          <Clock className="h-4 w-4" />
-          {post.readingTime} min read
-        </span>
-        <div className="flex flex-wrap gap-2">
-          {post.tags.map((tag) => (
-            <span
-              key={tag}
-              className="inline-flex items-center gap-1 rounded bg-muted px-2 py-0.5 font-mono text-xs"
-            >
-              <Tag className="h-3 w-3" />
-              {tag}
-            </span>
-          ))}
-        </div>
+      <div className="l-row pt-4">
+        <p className="l-wide print:hidden">
+          <Link href="/blog" className="l-link inline-block py-1">
+            All articles
+          </Link>
+        </p>
       </div>
 
-      {/* Content */}
-      <Reveal as="div" immediate delay={0.16} className="mb-16">
-        <MarkdownRenderer content={post.contentHtml} />
-      </Reveal>
+      <article>
+        <header className="l-row pt-6 pb-10">
+          <h1 className="l-display l-wide text-[clamp(2rem,4vw,3rem)] leading-[1.05]">
+            {post.title}
+          </h1>
+        </header>
 
-      {/* Related Posts */}
-      {relatedPosts.length > 0 && (
-        <section className="mb-16 border-t border-border pt-12">
-          <h2 className="mb-6 font-heading text-xl font-semibold text-foreground">
-            You might also like
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {relatedPosts.map((related) => (
-              <Link key={related.slug} href={`/blog/${related.slug}`} className="group block">
-                <div className="motion-safe:group-hover:-translate-y-1 h-full rounded-lg border border-border bg-card p-4 shadow-sm transition-all duration-300 hover:border-neon-green/50 hover:shadow-lg hover:shadow-black/5">
-                  <p className="mb-1 font-mono text-xs text-muted-foreground">{related.date}</p>
-                  <h3 className="mb-2 font-heading text-sm font-semibold text-foreground transition-colors group-hover:text-neon-green">
-                    {related.title}
-                  </h3>
-                  <span className="font-mono text-xs text-neon-blue">
-                    {related.readingTime} min read
-                  </span>
-                </div>
-              </Link>
-            ))}
+        {/* Details come first in the source so phones show them above the body. */}
+        <div className="l-row gap-y-8">
+          <dl className="l-fig l-note space-y-3 self-start min-[46.01rem]:sticky min-[46.01rem]:top-8 min-[46.01rem]:col-start-3 min-[46.01rem]:row-start-1">
+            <div>
+              <dt className="sr-only">Published</dt>
+              <dd>
+                <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              </dd>
+            </div>
+            <div>
+              <dt className="sr-only">Reading time</dt>
+              <dd>{post.readingTime} min read</dd>
+            </div>
+            <div>
+              <dt className="sr-only">Topics</dt>
+              <dd>{post.tags.join(', ')}</dd>
+            </div>
+          </dl>
+          <div className="l-wide min-w-0 min-[46.01rem]:row-start-1">
+            <div className="max-w-[42rem]">
+              <MarkdownRenderer content={post.contentHtml} />
+            </div>
           </div>
+        </div>
+      </article>
+
+      {relatedPosts.length > 0 && (
+        <section className="l-section print:hidden" aria-labelledby="related-title">
+          <div className="l-row pb-5">
+            <h2 id="related-title" className="l-title l-wide">
+              Related articles
+            </h2>
+          </div>
+          {relatedPosts.map((related) => (
+            <PostRow key={related.slug} post={related} figure={`${related.readingTime} min`} />
+          ))}
         </section>
       )}
 
-      {/* Prev/Next Navigation */}
-      {(prevPost || nextPost) && (
-        <nav className="flex items-center justify-between border-t border-border pt-8">
-          {prevPost ? (
-            <Link
-              href={`/blog/${prevPost}`}
-              className="flex items-center gap-2 font-mono text-sm text-muted-foreground transition-colors hover:text-neon-green"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Previous
-            </Link>
-          ) : (
-            <div />
-          )}
-          {nextPost && (
-            <Link
-              href={`/blog/${nextPost}`}
-              className="flex items-center gap-2 font-mono text-sm text-muted-foreground transition-colors hover:text-neon-green"
-            >
-              Next
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          )}
+      {neighbours.length > 0 && (
+        <nav className="pt-12 print:hidden" aria-label="Older and newer articles">
+          {neighbours.map(({ label, post: neighbour }) => (
+            <div key={label} className="l-row l-line">
+              <span className="l-label">{label}</span>
+              <Link
+                href={`/blog/${neighbour.slug}`}
+                className="hover:text-link l-main font-medium hover:underline hover:underline-offset-4"
+              >
+                {neighbour.title}
+              </Link>
+            </div>
+          ))}
         </nav>
       )}
-    </div>
+    </>
   );
 }

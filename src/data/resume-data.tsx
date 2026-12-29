@@ -145,19 +145,14 @@ export const RESUME_DATA: ResumeData = {
   ],
   projects: [
     {
-      title: 'Semantic Kernel ERP Workflow Assistant',
-      domain: 'Applied AI',
-      role: 'Solution architecture and workflow design',
-      impact: 'Human-reviewed automation for support and approval workflows',
-      confidential: true,
-      techStack: ['Semantic Kernel', 'Azure OpenAI', '.NET Core', 'Function Calling', 'SQL Server'],
-      description:
-        'Designed a practical AI assistant concept for ERP workflows using Semantic Kernel native plugins, Azure OpenAI chat completion, and function calling. The assistant pattern focuses on support-friendly automation such as retrieving customer balances, explaining payroll exceptions, drafting approval summaries, and routing operational requests with human review before sensitive actions.',
-      logo: AmthalLogo,
-    },
-    {
       title: 'Enterprise Payroll System',
       domain: 'Payroll',
+      brief: {
+        title: 'Enterprise payroll system',
+        result: '50% faster runs',
+        summary:
+          'A formula-based salary engine for several companies, covering allowances, deductions and statutory rules.',
+      },
       role: 'Backend engineering and domain design',
       impact: '50% faster payroll processing with statutory controls',
       confidential: true,
@@ -167,52 +162,14 @@ export const RESUME_DATA: ResumeData = {
       logo: AmthalLogo,
     },
     {
-      title: 'Integrated Accounting System',
-      domain: 'Finance',
-      role: 'Architecture and backend engineering',
-      impact: 'Real-time multi-company accounting with auditable processing',
-      confidential: true,
-      techStack: ['ASP.NET Core', 'SQL Server', 'Entity Framework', 'Angular', 'REST APIs'],
-      description:
-        'Architected multi-company general ledger system with real-time transaction processing, inter-company reconciliation, and comprehensive financial reporting. Implemented sophisticated features including period-end closing automation, budget variance analysis, and compliance reporting for regulatory agencies. The system supports concurrent user operations with transaction integrity and audit trail capabilities.',
-      logo: AmthalLogo,
-    },
-    {
-      title: 'Inventory Management Platform',
-      domain: 'Operations',
-      role: 'Backend engineering and data design',
-      impact: 'Real-time stock visibility across multiple warehouses',
-      confidential: true,
-      techStack: ['ASP.NET Core', 'SQL Server', 'REST APIs'],
-      description:
-        'Built a scalable inventory management system featuring real-time stock tracking across multiple warehouses, automated reordering with safety stock calculations, and comprehensive inventory reporting. Implemented demand forecasting algorithms to optimize stock levels and reduce carrying costs. Real-time synchronization ensures accurate inventory visibility across all business units.',
-      logo: AmthalLogo,
-    },
-    {
-      title: 'Microfinance Management System',
-      domain: 'Lending',
-      role: 'Full-stack engineering',
-      impact: 'Controlled loan workflows with reconciliation and audit trails',
-      confidential: true,
-      techStack: ['ASP.NET', 'SQL Server', 'Entity Framework', 'REST APIs', 'Angular'],
-      description:
-        'Developed a comprehensive microfinance platform with advanced loan management, customizable repayment schedules, and borrower portfolio tracking. Implemented sophisticated features including credit assessment algorithms, collateral management, loan disbursement workflows, and regulatory compliance reporting. The system handles complex lending scenarios with automated payment reconciliation and comprehensive audit trails.',
-      logo: AmthalLogo,
-    },
-    {
-      title: 'Enterprise Trading & Sales Management Platform',
-      domain: 'Sales',
-      role: 'Solution architecture and full-stack delivery',
-      impact: 'Automated pricing, billing, and settlement for complex trades',
-      confidential: true,
-      techStack: ['ASP.NET Core', 'SQL Server', 'Angular', 'Redis', 'Web APIs'],
-      description:
-        'Architected a sophisticated trading and sales platform with dynamic contract management, formula-based pricing engines, and advanced billing capabilities. Implemented customizable contract templates with version control, real-time market data integration, multi-currency support, and automated billing cycles. The system provides comprehensive financial reporting and settlement management for complex trade transactions.',
-      logo: AmthalLogo,
-    },
-    {
       title: 'System Modernization: Legacy to .NET Core',
       domain: 'Modernization',
+      brief: {
+        title: 'Legacy ERP to .NET Core',
+        result: '60% faster system',
+        summary:
+          'Moved monolithic ERP applications to .NET Core with Clean Architecture, containers and cloud deployment.',
+      },
       role: 'Technical leadership and architecture',
       impact: '60% faster performance and 75% shorter deployment cycles',
       confidential: true,
@@ -229,8 +186,98 @@ export const RESUME_DATA: ResumeData = {
       logo: AmthalLogo,
     },
     {
+      title: 'Integrated Accounting System',
+      domain: 'Finance',
+      brief: {
+        title: 'Integrated accounting system',
+        result: 'Real-time ledger',
+        summary:
+          'A multi-company general ledger with inter-company reconciliation, period-end closing and audit trails.',
+      },
+      role: 'Architecture and backend engineering',
+      impact: 'Real-time multi-company accounting with auditable processing',
+      confidential: true,
+      techStack: ['ASP.NET Core', 'SQL Server', 'Entity Framework', 'Angular', 'REST APIs'],
+      description:
+        'Architected multi-company general ledger system with real-time transaction processing, inter-company reconciliation, and comprehensive financial reporting. Implemented sophisticated features including period-end closing automation, budget variance analysis, and compliance reporting for regulatory agencies. The system supports concurrent user operations with transaction integrity and audit trail capabilities.',
+      logo: AmthalLogo,
+    },
+    {
+      title: 'Enterprise Trading & Sales Management Platform',
+      domain: 'Sales',
+      brief: {
+        title: 'Trading and sales platform',
+        result: 'Automated pricing',
+        summary:
+          'Versioned contracts, formula-based pricing, multi-currency billing and settlement for complex trades.',
+      },
+      role: 'Solution architecture and full-stack delivery',
+      impact: 'Automated pricing, billing, and settlement for complex trades',
+      confidential: true,
+      techStack: ['ASP.NET Core', 'SQL Server', 'Angular', 'Redis', 'Web APIs'],
+      description:
+        'Architected a sophisticated trading and sales platform with dynamic contract management, formula-based pricing engines, and advanced billing capabilities. Implemented customizable contract templates with version control, real-time market data integration, multi-currency support, and automated billing cycles. The system provides comprehensive financial reporting and settlement management for complex trade transactions.',
+      logo: AmthalLogo,
+    },
+    {
+      title: 'Inventory Management Platform',
+      domain: 'Operations',
+      brief: {
+        title: 'Inventory management platform',
+        result: 'Live stock',
+        summary:
+          'Stock tracking across several warehouses, with safety-stock calculations and automated reordering.',
+      },
+      role: 'Backend engineering and data design',
+      impact: 'Real-time stock visibility across multiple warehouses',
+      confidential: true,
+      techStack: ['ASP.NET Core', 'SQL Server', 'REST APIs'],
+      description:
+        'Built a scalable inventory management system featuring real-time stock tracking across multiple warehouses, automated reordering with safety stock calculations, and comprehensive inventory reporting. Implemented demand forecasting algorithms to optimize stock levels and reduce carrying costs. Real-time synchronization ensures accurate inventory visibility across all business units.',
+      logo: AmthalLogo,
+    },
+    {
+      title: 'Microfinance Management System',
+      domain: 'Lending',
+      brief: {
+        title: 'Microfinance management system',
+        result: 'Full audit trail',
+        summary:
+          'Loan workflows, custom repayment schedules, collateral and automated payment reconciliation.',
+      },
+      role: 'Full-stack engineering',
+      impact: 'Controlled loan workflows with reconciliation and audit trails',
+      confidential: true,
+      techStack: ['ASP.NET', 'SQL Server', 'Entity Framework', 'REST APIs', 'Angular'],
+      description:
+        'Developed a comprehensive microfinance platform with advanced loan management, customizable repayment schedules, and borrower portfolio tracking. Implemented sophisticated features including credit assessment algorithms, collateral management, loan disbursement workflows, and regulatory compliance reporting. The system handles complex lending scenarios with automated payment reconciliation and comprehensive audit trails.',
+      logo: AmthalLogo,
+    },
+    {
+      title: 'Semantic Kernel ERP Workflow Assistant',
+      domain: 'Applied AI',
+      brief: {
+        title: 'ERP workflow assistant',
+        result: 'Human-reviewed',
+        summary:
+          'An assistant design that looks up balances, explains payroll exceptions and drafts approvals. A person reviews every sensitive action.',
+      },
+      role: 'Solution architecture and workflow design',
+      impact: 'Human-reviewed automation for support and approval workflows',
+      confidential: true,
+      techStack: ['Semantic Kernel', 'Azure OpenAI', '.NET Core', 'Function Calling', 'SQL Server'],
+      description:
+        'Designed a practical AI assistant concept for ERP workflows using Semantic Kernel native plugins, Azure OpenAI chat completion, and function calling. The assistant pattern focuses on support-friendly automation such as retrieving customer balances, explaining payroll exceptions, drafting approval summaries, and routing operational requests with human review before sensitive actions.',
+      logo: AmthalLogo,
+    },
+    {
       title: 'Document Processing & Workflow Automation',
       domain: 'Workflow',
+      brief: {
+        title: 'Document processing and approvals',
+        result: 'Traceable approvals',
+        summary: 'Automated routing, validation rules and approval workflows with audit logging.',
+      },
       role: 'Workflow architecture and full-stack engineering',
       impact: 'Less manual routing with traceable approvals and validation',
       confidential: true,
@@ -242,6 +289,11 @@ export const RESUME_DATA: ResumeData = {
     {
       title: 'Real-Time Analytics & Reporting Dashboard',
       domain: 'Analytics',
+      brief: {
+        title: 'Reporting dashboards',
+        result: 'Live KPIs',
+        summary: 'Operational and executive reporting with ad-hoc queries and trend analysis.',
+      },
       role: 'Backend and reporting engineering',
       impact: 'Operational and executive KPIs available in real time',
       confidential: true,
@@ -249,6 +301,54 @@ export const RESUME_DATA: ResumeData = {
       description:
         'Developed a comprehensive business intelligence platform providing real-time dashboards, executive reporting, and operational analytics. Implemented efficient data aggregation pipelines, interactive visualizations, and ad-hoc reporting capabilities. The system enables data-driven decision-making with performance metrics, trend analysis, and business KPI tracking.',
       logo: AmthalLogo,
+    },
+  ],
+  career: [
+    {
+      period: '2008 to 2012',
+      heading: 'I built the modules',
+      text: 'Software Engineer. I turned operating rules for payroll, accounting and inventory into application logic people could maintain.',
+      points: [
+        { label: 'Business-critical ERP modules' },
+        { label: 'Faster SQL Server data access' },
+      ],
+      adds: 'Modules',
+      yearsIn: 4,
+    },
+    {
+      period: '2012 to 2016',
+      heading: 'I designed the systems',
+      text: 'Senior Software Engineer. I led architecture and delivery, and set code practices the whole team adopted.',
+      points: [
+        { label: 'Payroll engine for several jurisdictions' },
+        { label: 'Multi-company accounting with a real-time ledger' },
+        { label: 'Warehouse tracking and automated reordering' },
+      ],
+      adds: 'Architecture',
+      yearsIn: 8,
+    },
+    {
+      period: '2016 to today',
+      heading: 'I run and modernize the platform',
+      text: 'Support Manager. I lead engineering support and operations, move legacy systems to modern infrastructure, and mentor technical teams.',
+      points: [
+        { label: 'Cloud migration', figure: 'Zero downtime' },
+        { label: 'Release cycle', figure: '75% shorter' },
+        { label: 'Critical downtime', figure: '90% lower' },
+      ],
+      adds: 'Operations and modernization',
+      yearsIn: 18,
+    },
+    {
+      period: 'Now',
+      heading: 'I direct AI agents as part of delivery',
+      text: 'Coding agents write part of the code. I own the architecture, review, testing and release.',
+      points: [
+        { label: 'Claude Code, Codex and Grok for development' },
+        { label: 'Semantic Kernel and MCP in professional workflows' },
+      ],
+      adds: 'AI-assisted delivery',
+      yearsIn: 18,
     },
   ],
 } as const satisfies ResumeData;

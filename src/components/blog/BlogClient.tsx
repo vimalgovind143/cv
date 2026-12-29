@@ -2,12 +2,10 @@
 
 import { useState } from 'react';
 import { TagFilter } from './TagFilter';
-import { ArticleCard } from './ArticleCard';
-import { Reveal } from '@/components/motion';
+import { PostRow } from './PostRow';
 import type { PostMeta } from '@/lib/blog';
-import { Search } from 'lucide-react';
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 20;
 
 interface BlogClientProps {
   posts: PostMeta[];
@@ -31,6 +29,15 @@ export function BlogClient({ posts, tags }: BlogClientProps) {
   });
   const visiblePosts = filtered.slice(0, visibleCount);
 
+  // Posts arrive newest first, so each year is one consecutive run.
+  const years: { year: number; posts: PostMeta[] }[] = [];
+  for (const post of visiblePosts) {
+    const year = new Date(post.date).getUTCFullYear();
+    const group = years[years.length - 1];
+    if (group?.year === year) group.posts.push(post);
+    else years.push({ year, posts: [post] });
+  }
+
   const handleTagChange = (tag: string | null) => {
     setActiveTag(tag);
     setVisibleCount(PAGE_SIZE);
@@ -38,53 +45,58 @@ export function BlogClient({ posts, tags }: BlogClientProps) {
 
   return (
     <>
-      {/* Search input */}
-      <div className="relative mb-6">
-        <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-        <input
-          type="search"
-          aria-label="Search articles"
-          placeholder="Search articles…"
-          value={query}
-          onChange={(event) => {
-            setQuery(event.target.value);
-            setVisibleCount(PAGE_SIZE);
-          }}
-          className="border-border/80 bg-card/75 text-foreground placeholder:text-muted-foreground focus:border-neon-green/60 w-full rounded-lg border py-3 pr-4 pl-9 text-sm focus:outline-none"
-        />
-      </div>
-
-      <div className="mb-10">
-        <TagFilter tags={tags} activeTag={activeTag} onTagChange={handleTagChange} />
-      </div>
-
-      {filtered.length > 0 ? (
-        <>
-          <p className="text-muted-foreground mb-4 font-mono text-xs" aria-live="polite">
-            Showing {visiblePosts.length} of {filtered.length} articles
-          </p>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visiblePosts.map((post, index) => (
-              <Reveal key={post.slug} delay={Math.min(index, 8) * 0.06} className="h-full">
-                <ArticleCard post={post} />
-              </Reveal>
-            ))}
+      <div className="l-row pt-10">
+        <div className="l-wide">
+          <label htmlFor="blog-search" className="mb-1.5 block font-semibold">
+            Search articles
+          </label>
+          <input
+            id="blog-search"
+            type="search"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setVisibleCount(PAGE_SIZE);
+            }}
+            className="border-input bg-background w-full max-w-[36rem] border px-3 py-2.5"
+          />
+          <div className="mt-4">
+            <TagFilter tags={tags} activeTag={activeTag} onTagChange={handleTagChange} />
           </div>
-          {visibleCount < filtered.length ? (
-            <div className="mt-8 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setVisibleCount((current) => current + PAGE_SIZE)}
-                className="border-border bg-card/75 text-foreground hover:border-neon-green/60 hover:text-neon-green min-h-11 rounded-md border px-5 py-2 font-mono text-sm transition-colors"
-              >
-                Show more articles
-              </button>
-            </div>
-          ) : null}
-        </>
-      ) : (
-        <p className="text-muted-foreground font-mono">No articles found.</p>
-      )}
+          <p className="l-note mt-4" aria-live="polite">
+            {filtered.length > 0
+              ? `Showing ${visiblePosts.length} of ${filtered.length} articles`
+              : 'No articles match. Clear the search or pick another topic.'}
+          </p>
+        </div>
+      </div>
+
+      {years.map((group) => (
+        <section key={group.year} className="pt-11" aria-labelledby={`year-${group.year}`}>
+          <div className="l-row pb-3">
+            <h2 id={`year-${group.year}`} className="l-entry l-wide">
+              {group.year}
+            </h2>
+          </div>
+          {group.posts.map((post) => (
+            <PostRow key={post.slug} post={post} figure={`${post.readingTime} min`} />
+          ))}
+        </section>
+      ))}
+
+      {visibleCount < filtered.length ? (
+        <div className="l-row pt-6">
+          <p className="l-main">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((current) => current + PAGE_SIZE)}
+              className="l-link py-1.5"
+            >
+              Show more articles
+            </button>
+          </p>
+        </div>
+      ) : null}
     </>
   );
 }

@@ -1,11 +1,8 @@
 .demo {
-  margin-bottom: 5rem;
   border: 1px solid #ffffff16;
-  border-radius: 24px;
   background: #0b0d10;
   color: #eceef2;
   overflow: hidden;
-  box-shadow: 0 30px 80px #0003;
 }
 .intro {
   text-align: center;
@@ -427,11 +424,13 @@
   color: #98a4b2;
   padding: 0 16px 18px;
 }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .sideNote,
   .statusCard {
     display: none;
   }
+}
+@media (max-width: 760px) {
   .scene {
     padding: 135px 14px 20px;
   }
